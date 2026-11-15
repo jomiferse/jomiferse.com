@@ -77,7 +77,7 @@
 
 ## 🛠️ Running Locally
 
-Use Node 24 or newer and pnpm 11. The package-manager version is pinned in
+Use Node 24 or newer and pnpm 12. The package-manager version is pinned in
 `package.json`.
 
 ```bash
