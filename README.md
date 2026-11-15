@@ -77,8 +77,11 @@
 
 ## 🛠️ Running Locally
 
-Use Node 24 or newer and pnpm 12. The package-manager version is pinned in
+Use Node 26 and pnpm 12. The package-manager version is pinned in
 `package.json`.
+
+The Vercel adapter is patched in `patches/` to recognize the Node 26 runtime.
+Remove this patch when the adapter supports Node 26 upstream.
 
 ```bash
 # Install dependencies

@@ -181,6 +181,9 @@ overrides:
   js-yaml@>=4.0.0 <4.3.2: 4.3.2
   zod@>=4.0.0 <4.6.6: 4.6.7
 
+patchedDependencies:
+  '@astrojs/vercel@11.0.22': af6912fbc942c29321c07cd4acefea01b68f3c8110355cc11d9112fe76176796
+
 importers:
 
   .:
@@ -196,7 +199,7 @@ importers:
         version: 3.7.5
       '@astrojs/vercel':
         specifier: ^11.0.22
-        version: 11.0.22(astro@7.4.12(@astrojs/markdown-remark@7.3.9)(@types/node@26.6.6)(@vercel/blob@2.9.0)(@vercel/functions@3.11.3(ws@8.23.0))(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(ws@8.23.0)
+        version: 11.0.22(patch_hash=af6912fbc942c29321c07cd4acefea01b68f3c8110355cc11d9112fe76176796)(astro@7.4.12(@astrojs/markdown-remark@7.3.9)(@types/node@26.6.6)(@vercel/blob@2.9.0)(@vercel/functions@3.11.3(ws@8.23.0))(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(ws@8.23.0)
       astro:
         specifier: ^7.4.12
         version: 7.4.12(@astrojs/markdown-remark@7.3.9)(@types/node@26.6.6)(@vercel/blob@2.9.0)(@vercel/functions@3.11.3(ws@8.23.0))(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1)
@@ -4615,7 +4618,7 @@ snapshots:
       is-docker: 4.0.0
       package-manager-detector: 1.9.0
 
-  '@astrojs/vercel@11.0.22(astro@7.4.12(@astrojs/markdown-remark@7.3.9)(@types/node@26.6.6)(@vercel/blob@2.9.0)(@vercel/functions@3.11.3(ws@8.23.0))(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(ws@8.23.0)':
+  '@astrojs/vercel@11.0.22(patch_hash=af6912fbc942c29321c07cd4acefea01b68f3c8110355cc11d9112fe76176796)(astro@7.4.12(@astrojs/markdown-remark@7.3.9)(@types/node@26.6.6)(@vercel/blob@2.9.0)(@vercel/functions@3.11.3(ws@8.23.0))(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(ws@8.23.0)':
     dependencies:
       '@astrojs/internal-helpers': 0.13.2
       '@vercel/analytics': 2.0.1

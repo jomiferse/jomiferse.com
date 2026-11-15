@@ -1,0 +1,14 @@
+diff --git a/dist/index.js b/dist/index.js
+index 35e5426c2af7b8c02e4b46285c11d869aec8d109..dfb22eb935b1222c81cd026a9834fa8baf055dce 100644
+--- a/dist/index.js
++++ b/dist/index.js	
+@@ -39,7 +39,8 @@ const SUPPORTED_NODE_VERSIONS = {
+ 	18: { status: "deprecated" },
+ 	20: { status: "available" },
+ 	22: { status: "available" },
+-	24: { status: "default" }
++	24: { status: "available" },
++	26: { status: "default" }
+ };
+ function getAdapter({ middlewareMode, skewProtection, buildOutput, staticHeaders }) {
+ 	return {
