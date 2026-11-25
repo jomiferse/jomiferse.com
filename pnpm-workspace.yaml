@@ -15,5 +15,6 @@ minimumReleaseAgeExclude:
   - "@astrojs/markdown-satteri"
   - astro
   - "@astrojs/vercel"
+  - "@types/node@26.6.10"
 patchedDependencies:
   "@astrojs/vercel@11.0.22": patches/@astrojs__vercel@11.0.22.patch
