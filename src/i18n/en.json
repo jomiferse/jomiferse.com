@@ -467,48 +467,46 @@
   "projects": {
     "page": {
       "meta": {
-        "title": "Client case studies and software projects",
-        "description": "Real client case studies covering web platforms, internal tools and backend systems built to solve concrete business and operational needs."
+        "title": "Software and web development projects",
+        "description": "I’ve worked on microservices, web applications and internal tools. Each project covers what I built and how the software is used."
       },
-      "eyebrow": "Client case studies",
-      "title": "Projects built to solve real business needs",
-      "titleAccent": ".",
-      "intro": "A selection of platforms, internal tools and digital products. Each case records the challenge, my role, key decisions and the outcome that can be stated honestly.",
-      "browseCases": "View client cases",
+      "eyebrow": "Portfolio",
+      "title": "Projects",
+      "titleAccent": "",
+      "intro": "A selection of web applications, backend services and internal tools I’ve worked on.",
+      "browseCases": "Browse projects",
       "fallbackImage": "Technical preview unavailable",
       "viewWork": "View work",
-      "viewCase": "View case study",
+      "viewCase": "View project",
       "outcomeLabel": "Outcome",
       "carouselPrevious": "View previous project",
       "carouselNext": "View next project",
       "carouselPosition": "Project {current} of {total}"
     },
     "detail": {
-      "back": "Back to client case studies",
-      "challenge": "Challenge",
-      "solution": "Solution",
-      "delivered": "Work delivered",
+      "back": "Back to projects",
+      "challenge": "Background",
+      "delivered": "What I did",
       "outcome": "Outcome",
-      "highlights": "Project highlights",
-      "facts": "Case facts",
-      "caseLabel": "Client case",
+      "facts": "Project details",
       "client": "Client",
-      "sector": "Sector",
       "timeframe": "Timeframe",
       "technologies": "Technologies",
       "relatedService": "Related service",
       "externalLink": "View external project",
+      "repositoryLink": "View repository on GitHub",
       "serviceCard": {
-        "eyebrow": "Need something similar?",
-        "body": "I can apply the same approach to a business need, with a clear scope from the start."
+        "eyebrow": "Related service"
       },
       "cta": {
-        "eyebrow": "Facing a similar challenge?",
-        "title": "Let’s discuss a similar need.",
-        "text": "Tell me what you want to improve or build. I will review the context and suggest the most sensible next step.",
+        "eyebrow": "Contact",
+        "title": "Have a project in mind?",
+        "text": "Tell me what you need.",
         "primary": "Request a free assessment",
         "secondary": "View all projects"
-      }
+      },
+      "role": "My role",
+      "relatedArticle": "Related article"
     }
   },
   "experience": {
@@ -585,14 +583,14 @@
     "page": {
       "meta": {
         "title": "Education & Technical Courses",
-        "description": "Education background and technical courses completed by {name}."
+        "description": "Academic studies and technical courses by {name}."
       },
       "eyebrow": "Applied learning",
       "title": "Learning to solve better.",
       "intro": "Training matters when it improves decisions, reduces mistakes and helps deliver software that can still be maintained afterwards.",
       "summary": {
         "courses": "Technical courses",
-        "qualifications": "Qualifications",
+        "qualifications": "Academic programmes",
         "focus": "Current focus",
         "focusValue": "Backend, quality and operations"
       },
@@ -638,7 +636,7 @@
     },
     "meta": {
       "title": "Education & Technical Courses",
-      "description": "Education background and technical courses completed by {name}."
+      "description": "Academic studies and technical courses by {name}."
     },
     "hero": {
       "titlePrefix": "Education",

@@ -18,7 +18,6 @@ const hoverImage = project.img?.imgHover;
 const hoverSources = hoverImage
 	? getResponsiveImageSources(hoverImage.src)
 	: undefined;
-const problem = project.caseStudy.problem;
 const copy = {
 	viewLabel,
 	outcomeLabel: t(locale, "projects.page.outcomeLabel"),
@@ -76,7 +75,9 @@ const copy = {
 			<h2 class="text-xl leading-tight font-black text-[var(--home-navy)]">
 				{project.title}
 			</h2>
-			<p class="muted-copy mt-3 line-clamp-3 text-sm leading-6">{problem}</p>
+			<p class="muted-copy mt-3 line-clamp-3 text-sm leading-6">
+				{project.summary}
+			</p>
 
 			<div class="mt-5 flex gap-3 border-t border-[var(--surface-border)] pt-4">
 				<span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--action)_11%,var(--surface))] text-[var(--action)]">

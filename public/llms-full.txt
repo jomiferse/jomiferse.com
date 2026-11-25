@@ -46,15 +46,14 @@ Equivalent English pages are linked through each page's language switcher and hr
 
 ## Experience and proof
 
-The portfolio contains bilingual project cases covering platforms, backend systems, real-time infrastructure, internal products and full-stack delivery. Each project page distinguishes the problem, constraints, decisions, work delivered and outcome where that information can be published truthfully.
+The portfolio contains bilingual write-ups on Enuncia, GetYourTicket, CV Studio and Betx. The professional profile covers earlier work in microservices, real-time infrastructure and education platforms.
 
 Selected work:
 
+- Enuncia logic practice app: https://www.jomiferse.com/en/projects/enuncia/
 - GetYourTicket ticketing platform: https://www.jomiferse.com/en/projects/getyourticket-ticketing-platform/
 - CV Studio: https://www.jomiferse.com/en/projects/cv-studio/
 - Betx: https://www.jomiferse.com/en/projects/betx/
-- Microservices platform modernization: https://www.jomiferse.com/en/projects/microservices-platform-modernization/
-- Real-time WebSocket gateway: https://www.jomiferse.com/en/projects/realtime-websocket-gateway/
 
 Professional profile:
 

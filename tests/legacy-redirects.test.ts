@@ -44,5 +44,5 @@ test("redirects the replaced freelance landings", () => {
 test("leaves canonical and unknown paths unresolved", () => {
 	assert.equal(getLegacyRedirect("/es/diseno-web-granada/"), undefined);
 	assert.equal(getLegacyRedirect("/es/una-ruta-desconocida/"), undefined);
-	assert.equal(Object.keys(legacyRedirects).length, 13);
+	assert.equal(Object.keys(legacyRedirects).length, 21);
 });

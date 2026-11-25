@@ -28,7 +28,10 @@ interface Props {
 const { locale, content, experience, yearsWorking } = Astro.props as Props;
 ---
 
-<section class="about-experience section-reveal py-18 md:py-20">
+<section
+	id="experience"
+	class="about-experience section-reveal scroll-mt-24 py-18 md:py-20"
+>
 	<header class="max-w-4xl">
 		<p class="eyebrow">{content.eyebrow}</p>
 		<h2 class="mt-4 text-4xl font-black md:text-6xl">{content.title}</h2>

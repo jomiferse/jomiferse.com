@@ -32,7 +32,7 @@ const profiles: Record<Locale, Record<EvidenceContext, EvidenceProfile>> = {
 			eyebrow: "Criterio aplicado",
 			title: "Modernizar sin perder el control de cada release",
 			body: "En una plataforma enterprise, la modernización debía avanzar mientras el monolito legacy seguía sosteniendo comportamiento crítico y el producto continuaba cambiando. Como backend software engineer trabajé sobre límites de servicio, APIs seguras, cambios de base de datos con PostgreSQL y Liquibase, y pruebas de contrato con Pact. El objetivo no era imponer una arquitectura nueva de una sola vez, sino hacer visibles las incompatibilidades y reducir el riesgo de cada entrega mientras convivían ambos sistemas. El caso no atribuye una cifra que no se haya medido. Documenta decisiones verificables en el stack y en la forma de entrega: servicios Spring Boot, seguridad, contract testing, automatización de base de datos y despliegue sobre Kubernetes. Es el tipo de contexto que utilizo al revisar alcance, prioridades y riesgo técnico antes de recomendar una inversión mayor.",
-			action: "Ver el caso de modernización",
+			action: "Ver experiencia en modernización",
 		},
 		"custom-software": {
 			projectId: "cv-studio",
@@ -62,7 +62,7 @@ const profiles: Record<Locale, Record<EvidenceContext, EvidenceProfile>> = {
 			eyebrow: "Judgement in practice",
 			title: "Modernise without losing control of each release",
 			body: "On an enterprise platform, modernisation had to progress while the legacy monolith still carried critical behaviour and the product continued to change. As a backend software engineer, I worked on service boundaries, secure APIs, PostgreSQL and Liquibase database delivery, and Pact contract tests. The aim was not to impose a new architecture in one step. It was to expose incompatibilities and reduce delivery risk while both systems coexisted. The case does not attach a number that was never measured. It records verifiable decisions in the stack and delivery approach: Spring Boot services, security, contract testing, automated database changes and Kubernetes deployment. This is the kind of evidence I use when reviewing scope, priorities and technical risk before recommending a larger technology investment.",
-			action: "View the modernisation case",
+			action: "See my modernisation experience",
 		},
 		"custom-software": {
 			projectId: "cv-studio",

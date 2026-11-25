@@ -31,8 +31,8 @@ const services = getCanonicalServicePages(locale);
 const buyerPaths = getCommercialBuyerPaths(locale);
 const selectedProjectIds = new Set([
 	"cv-studio",
-	"educash-affiliate-platform",
-	"realtime-websocket-gateway",
+	"getyourticket-ticketing-platform",
+	"betx",
 ]);
 const proofProjects = getProjectPages(locale).filter((project) =>
 	selectedProjectIds.has(project.id),

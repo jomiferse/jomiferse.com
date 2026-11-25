@@ -159,6 +159,86 @@
       "source": "/en/experience/",
       "destination": "/en/about/",
       "permanent": true
+    },
+    {
+      "source": "/es/projects/modernizacion-plataforma-microservicios",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/modernizacion-plataforma-microservicios/",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/gateway-websocket-tiempo-real",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/gateway-websocket-tiempo-real/",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/plataforma-educativa-euroinnova",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/plataforma-educativa-euroinnova/",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/plataforma-afiliacion-educash",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/plataforma-afiliacion-educash/",
+      "destination": "/es/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/microservices-platform-modernization",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/microservices-platform-modernization/",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/realtime-websocket-gateway",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/realtime-websocket-gateway/",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/euroinnova-education-platform",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/euroinnova-education-platform/",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/educash-affiliate-platform",
+      "destination": "/en/about/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/educash-affiliate-platform/",
+      "destination": "/en/about/#experience",
+      "permanent": true
     }
   ],
   "headers": [

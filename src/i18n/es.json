@@ -467,48 +467,46 @@
   "projects": {
     "page": {
       "meta": {
-        "title": "Casos de clientes y proyectos de software",
-        "description": "Casos reales de plataformas, herramientas internas y sistemas desarrollados para resolver necesidades de clientes y empresas."
+        "title": "Proyectos de software y desarrollo web",
+        "description": "He trabajado en microservicios, aplicaciones web y herramientas internas. En cada proyecto cuento qué hice y cómo se usa el software."
       },
-      "eyebrow": "Casos de clientes",
-      "title": "Proyectos creados para resolver necesidades reales de negocio",
-      "titleAccent": ".",
-      "intro": "Una selección de plataformas, herramientas internas y productos digitales desarrollados para clientes y empresas. Cada caso explica el reto, la solución y el resultado con el detalle que permite el proyecto.",
-      "browseCases": "Ver casos de éxito",
+      "eyebrow": "Portfolio",
+      "title": "Proyectos",
+      "titleAccent": "",
+      "intro": "Aquí encontrarás aplicaciones web, servicios backend y herramientas internas en los que he trabajado.",
+      "browseCases": "Ver proyectos",
       "fallbackImage": "Vista técnica no disponible",
       "viewWork": "Ver trabajo",
-      "viewCase": "Ver caso de éxito",
+      "viewCase": "Ver proyecto",
       "outcomeLabel": "Resultado",
       "carouselPrevious": "Ver proyecto anterior",
       "carouselNext": "Ver proyecto siguiente",
       "carouselPosition": "Proyecto {current} de {total}"
     },
     "detail": {
-      "back": "Volver a casos de clientes",
-      "challenge": "Reto",
-      "solution": "Solución",
-      "delivered": "Trabajo realizado",
+      "back": "Volver a proyectos",
+      "challenge": "Contexto",
+      "delivered": "Qué hice",
       "outcome": "Resultado",
-      "highlights": "Claves del proyecto",
-      "facts": "Datos del caso",
-      "caseLabel": "Caso de cliente",
+      "facts": "Datos del proyecto",
       "client": "Cliente",
-      "sector": "Sector",
       "timeframe": "Periodo",
       "technologies": "Tecnologías",
       "relatedService": "Servicio relacionado",
       "externalLink": "Ver proyecto externo",
+      "repositoryLink": "Ver repositorio en GitHub",
       "serviceCard": {
-        "eyebrow": "¿Necesitas algo parecido?",
-        "body": "Puedo aplicar este mismo enfoque a una necesidad de tu negocio, con un alcance claro desde el principio."
+        "eyebrow": "Servicio relacionado"
       },
       "cta": {
-        "eyebrow": "¿Tienes un reto parecido?",
-        "title": "Hablemos de una necesidad parecida.",
-        "text": "Cuéntame qué quieres mejorar o construir. Revisaré el contexto y te propondré el siguiente paso más razonable.",
+        "eyebrow": "Contacto",
+        "title": "¿Tienes un proyecto en mente?",
+        "text": "Cuéntame qué necesitas.",
         "primary": "Solicitar valoración gratuita",
         "secondary": "Ver todos los proyectos"
-      }
+      },
+      "role": "Mi papel",
+      "relatedArticle": "Artículo relacionado"
     }
   },
   "experience": {
@@ -585,14 +583,14 @@
     "page": {
       "meta": {
         "title": "Formación y cursos técnicos",
-        "description": "Formación académica y cursos técnicos completados por {name}."
+        "description": "Formación académica y cursos técnicos de {name}."
       },
       "eyebrow": "Formación aplicada",
       "title": "Aprender para resolver mejor.",
       "intro": "La formación tiene valor cuando mejora las decisiones, reduce errores y ayuda a entregar software que puede mantenerse después.",
       "summary": {
         "courses": "Cursos técnicos",
-        "qualifications": "Titulaciones",
+        "qualifications": "Estudios académicos",
         "focus": "Foco actual",
         "focusValue": "Backend, calidad y operación"
       },
@@ -638,7 +636,7 @@
     },
     "meta": {
       "title": "Formación y cursos técnicos",
-      "description": "Formación académica y cursos técnicos completados por {name}."
+      "description": "Formación académica y cursos técnicos de {name}."
     },
     "hero": {
       "titlePrefix": "Formación",

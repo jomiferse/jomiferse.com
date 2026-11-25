@@ -9,6 +9,7 @@ import ServicePricingGrid from "@/components/services/ServicePricingGrid.astro";
 import ServiceProofCard from "@/components/services/ServiceProofCard.astro";
 import ServiceTrustStrip from "@/components/services/ServiceTrustStrip.astro";
 import { getTranslations, locales, t, type Locale } from "@/i18n";
+import { getLegacyRedirect } from "@/lib/legacy-redirects";
 import { getProjectPages } from "@/lib/projects";
 import { getCommercialBuyerPathForService } from "@/lib/commercial-linking";
 import { getServiceEvidenceProfile } from "@/lib/proof-evidence";
@@ -85,9 +86,13 @@ const evidenceProfile = getServiceEvidenceProfile(
 	service.translationKey,
 );
 const evidenceProject = evidenceProfile
-	? getProjectPages(locale).find(
-			(item) => item.id === evidenceProfile.projectId,
-		)
+	? cv.projects?.items.find((item) => item.id === evidenceProfile.projectId)
+	: undefined;
+const evidencePath = evidenceProject
+	? `/${locale}/projects/${evidenceProject.slug}/`
+	: undefined;
+const evidenceHref = evidencePath
+	? (getLegacyRedirect(evidencePath) ?? evidencePath)
 	: undefined;
 const article = service.relatedPosts?.[0];
 const buyerPath = getCommercialBuyerPathForService(
@@ -394,11 +399,11 @@ const structuredData = [
 				/>
 			)}
 
-			{evidenceProfile && evidenceProject ? (
+			{evidenceProfile && evidenceProject && evidenceHref ? (
 				<EvidencePassage
 					profile={evidenceProfile}
 					project={evidenceProject}
-					href={`/${locale}/projects/${evidenceProject.slug}/`}
+					href={evidenceHref}
 				/>
 			) : null}
 		</section>

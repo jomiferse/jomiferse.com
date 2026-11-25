@@ -61,6 +61,8 @@
       "endDate": "Presente",
       "description": "Contribuyo a sistemas backend cloud-native de gran escala para The Workshop, trabajando con equipos cross-functional en un entorno de producción sensible a seguridad.",
       "highlights": [
+        "Contribuí a migrar un monolito de Scala a servicios Spring Boot. Trabajé con Pact para comprobar contratos de API y con Liquibase para versionar cambios de PostgreSQL.",
+        "Participé en un prototipo de gateway WebSocket. Usamos Atmosphere para gestionar conexiones, Redis para repartir eventos entre instancias y gRPC para enlazar servicios internos.",
         "Desarrollo y mantengo servicios backend en Java y Spring Boot, con foco en arquitectura clara, DDD y código mantenible.",
         "Diseño e implemento APIs REST e integraciones internas priorizando fiabilidad, testabilidad y visibilidad en producción.",
         "Trabajo con RabbitMQ y patrones de comunicación asíncrona para dar soporte a integraciones fiables en sistemas distribuidos.",
@@ -77,6 +79,8 @@
       "endDate": "12/2024",
       "description": "Trabajé en backend, frontend e infraestructura para plataformas educativas utilizadas en varios mercados internacionales.",
       "highlights": [
+        "En Euroinnova trabajé en el catálogo, el buscador y el pago de cursos mientras la plataforma se ampliaba a más idiomas y portales.",
+        "Participé desde la primera versión de EduCash, una herramienta interna para gestionar afiliados, consultar informes y seguir el estado de los pagos.",
         "Diseñé e implementé infraestructura basada en Docker que mejoró la consistencia entre entornos, la escalabilidad y la productividad del equipo.",
         "Contribuí a mejoras de despliegue y delivery, dando soporte a flujos de release más eficientes y fiables.",
         "Ayudé a mover la plataforma hacia una estructura multiidioma y multiportal para crecimiento internacional.",
@@ -87,6 +91,14 @@
     }
   ],
   "education": [
+    {
+      "degree": "Grado en Ingeniería Informática",
+      "institution": "Universitat Oberta de Catalunya",
+      "location": "Online",
+      "startDate": "2026",
+      "endDate": "2030",
+      "description": "Grado en curso, con formación en fundamentos de la informática, ingeniería del software y sistemas."
+    },
     {
       "degree": "Máster en Programación de Tecnologías Web y Móviles",
       "institution": "INESEM Business School",
@@ -280,8 +292,8 @@
         "link": "",
         "context": "Equipo backend internacional modernizando una plataforma cloud para una organización de producto a escala enterprise.",
         "timeframe": "12/2024 – Presente",
-        "summary": "Trabajo backend para modernizar una plataforma enterprise mediante límites de servicio más claros, APIs seguras y un delivery de base de datos con más controles.",
-        "impact": "Una base más clara para modernizar servicios y mantener confianza en cada release.",
+        "summary": "Migración de una plataforma en Scala a microservicios con Spring Boot.",
+        "impact": "Pruebas de contrato y migraciones de base de datos automatizadas.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/microservices-modernization-platform.avif",
@@ -304,11 +316,11 @@
           "Di soporte a una plataforma de producto donde la claridad técnica importaba tanto como el avance funcional."
         ],
         "caseStudy": {
-          "problem": "Modernizar una plataforma enterprise mientras el producto seguía evolucionando y el monolito legacy continuaba sosteniendo comportamiento crítico.",
+          "problem": "La migración tenía que avanzar mientras el monolito de Scala seguía atendiendo funciones críticas. Los servicios nuevos tenían que convivir con las APIs y los datos que ya usaba el producto.",
           "constraints": "Convivencia entre sistemas, contratos entre servicios, cambios de base de datos y necesidad de mantener confianza en cada release.",
-          "decisions": "Trabajar por límites de servicio, reforzar APIs seguras, automatizar delivery de base de datos y usar contract testing para hacer visibles incompatibilidades.",
-          "delivered": "Contribuciones backend a servicios Spring Boot, seguridad, PostgreSQL/Liquibase, pruebas de contrato y flujos de entrega sobre Kubernetes.",
-          "outcome": "La plataforma avanzó hacia servicios mejor delimitados, cambios de base de datos controlados y un flujo de releases con más mecanismos de verificación.",
+          "decisions": "En esta migración, los cambios tenían dos puntos de contacto delicados: la API que llamaban otros servicios y el esquema de PostgreSQL. Pact servía para comprobar el primero desde el punto de vista de quien consume la API. Liquibase dejaba el segundo versionado para que la aplicación y la base de datos pudieran evolucionar de forma coordinada.",
+          "delivered": "Trabajé en servicios Spring Boot con responsabilidades propias y en la seguridad de sus APIs con Spring Security. Contribuí a automatizar las migraciones de PostgreSQL con Liquibase y a incorporar pruebas con Pact para comprobar que los cambios seguían siendo compatibles con los servicios que consumían esas APIs.",
+          "outcome": "Los servicios nuevos tienen responsabilidades más claras y los despliegues incluyen comprobaciones de contratos y cambios de base de datos.",
           "serviceHref": "/es/services/backend-spring-boot/",
           "serviceLabel": "Ver servicio de backend Spring Boot"
         }
@@ -323,8 +335,8 @@
         "link": "",
         "context": "Prueba de concepto backend para comunicación en tiempo real entre clientes digitales y servicios internos dentro de una plataforma enterprise.",
         "timeframe": "02/2026 – 05/2026",
-        "summary": "PoC backend para gestionar conexiones WebSocket, salas y distribución de eventos entre usuarios y servicios internos mediante Redis y gRPC.",
-        "impact": "Una arquitectura reproducible para validar comunicación en tiempo real entre usuarios y servicios.",
+        "summary": "Prototipo de un gateway WebSocket para enviar eventos en tiempo real a usuarios agrupados por salas.",
+        "impact": "Envío de eventos entre instancias validado.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/websocket.avif",
@@ -351,11 +363,11 @@
           "Ayudé a documentar y validar flujos locales de prueba para que el servicio fuera más fácil de ejecutar, revisar y evolucionar."
         ],
         "caseStudy": {
-          "problem": "Validar una puerta de entrada en tiempo real capaz de mantener conexiones WebSocket, organizar usuarios por salas y distribuir eventos hacia clientes conectados.",
+          "problem": "Queríamos comprobar si una sala podía funcionar con varias instancias del gateway. Si dos usuarios quedaban conectados a servidores distintos, ambos debían recibir los eventos de la sala.",
           "constraints": "La PoC debía coordinar estado de conexión, difusión entre varias instancias y comunicación con servicios internos, además de poder ejecutarse y probarse localmente de forma reproducible.",
-          "decisions": "Separar la gestión de conexiones del intercambio de eventos, usar Redis pub/sub para propagar mensajes entre instancias y gRPC para contratos internos, incorporando observabilidad con Micrometer y despliegue preparado para Kubernetes.",
-          "delivered": "Contribuciones a la infraestructura WebSocket con Atmosphere, gestión de salas y sesiones, integración Redis/gRPC, configuración Spring Cloud y documentación de escenarios de prueba y ejecución local.",
-          "outcome": "La PoC permitió validar la gestión de conexiones y el intercambio de eventos entre instancias con un entorno local documentado y repetible.",
+          "decisions": "La distinción importante era entre la sala y la conexión. Una conexión WebSocket se queda en la instancia que la abrió. Si un evento nace en otra instancia, Redis lo lleva hasta la que tiene esa conexión y desde ahí se envía al cliente. Así pudimos probar la difusión con usuarios repartidos entre instancias.",
+          "delivered": "Trabajé en las conexiones y sesiones WebSocket con Atmosphere. Cada instancia mantenía sus propias conexiones y Redis pub/sub distribuía los eventos entre ellas. Usamos gRPC para comunicarnos con los servicios internos y Micrometer para instrumentar el gateway. También ayudé a preparar y documentar las pruebas en local.",
+          "outcome": "El prototipo validó la gestión de conexiones y el envío de eventos entre instancias.",
           "serviceHref": "/es/services/backend-spring-boot/",
           "serviceLabel": "Ver servicio de backend Spring Boot"
         }
@@ -371,8 +383,8 @@
         "link": "",
         "context": "Producto digital principal utilizado para captar, convertir y atender demanda educativa en varios mercados.",
         "timeframe": "02/2021 – 12/2024",
-        "summary": "Evolución full stack de una plataforma educativa en producción para sostener captación, búsqueda, pago y crecimiento internacional.",
-        "impact": "Una plataforma preparada para operar en más idiomas, portales y mercados.",
+        "summary": "Desarrollo del catálogo, el buscador y el pago de cursos de Euroinnova.",
+        "impact": "Más idiomas y portales en la misma plataforma.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/euroinnova.avif",
@@ -399,11 +411,11 @@
           "Equilibré rendimiento, mantenibilidad y delivery de negocio en un producto digital de alto tráfico."
         ],
         "caseStudy": {
-          "problem": "Evolucionar una plataforma educativa que concentraba captación, catálogo, búsqueda, conversión y pago para distintos mercados y portales.",
+          "problem": "Euroinnova necesitaba ampliar el catálogo a más idiomas, portales y mercados. El buscador y el pago ya estaban en producción y tenían que seguir funcionando durante los cambios.",
           "constraints": "El producto estaba en producción y debía seguir entregando cambios de negocio mientras ampliaba idiomas, portales y volumen, sin deteriorar rendimiento ni estabilidad.",
-          "decisions": "Trabajar de forma incremental sobre backend y frontend, reforzar búsquedas con Elasticsearch, mantener una base de datos MySQL operable y usar contenedores para reducir diferencias entre entornos.",
-          "delivered": "Funcionalidad full-stack en recorridos de captación, catálogo, búsqueda y pago; evolución multiidioma y multiportal; y mejoras continuas de rendimiento, experiencia de usuario y mantenibilidad.",
-          "outcome": "El producto pudo ampliar idiomas y portales mientras mantenía activos sus recorridos de captación, búsqueda y pago.",
+          "decisions": "El catálogo, el buscador y el pago tenían que seguir funcionando juntos durante la ampliación. El trabajo abarcó desde cómo encontraba un curso el usuario hasta cómo podía pagarlo, con cambios tanto en la aplicación como en el índice de búsqueda. Eso permitió incorporar idiomas y portales por fases sobre la plataforma que ya estaba en uso.",
+          "delivered": "Trabajé tanto en PHP como en JavaScript en la captación de alumnos, el catálogo y el pago. También participé en la evolución del buscador con Elasticsearch y en la adaptación de la plataforma a varios idiomas y portales. Fuimos incorporando los cambios por partes y usamos Docker para reducir diferencias entre entornos.",
+          "outcome": "Euroinnova amplió sus idiomas y portales mientras mantenía activos el buscador y el pago.",
           "serviceHref": "/es/services/software-a-medida/",
           "serviceLabel": "Ver servicio de software a medida"
         }
@@ -419,8 +431,8 @@
         "link": "",
         "context": "Producto de gestión de afiliación para reporting operativo, workflows de partners y procesos relacionados con pagos.",
         "timeframe": "08/2020 – 12/2024",
-        "summary": "Desarrollo y evolución de una herramienta interna para gestionar afiliados, reporting y procesos operativos relacionados con pagos.",
-        "impact": "Un flujo operativo más claro para gestionar afiliados, reporting y pagos.",
+        "summary": "Herramienta interna para gestionar afiliados, consultar informes y dar seguimiento a los pagos.",
+        "impact": "Gestión de afiliados e informes en un solo sitio.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/educash.avif",
@@ -438,11 +450,11 @@
           "Equilibré usabilidad práctica con las realidades de producto, operaciones y crecimiento."
         ],
         "caseStudy": {
-          "problem": "Convertir la gestión de afiliados, el seguimiento operativo y los procesos vinculados a pagos en un producto interno coherente para los equipos de negocio.",
+          "problem": "El equipo de operaciones necesitaba consultar la actividad de sus afiliados y seguir el estado de los pagos desde el mismo sitio. La herramienta tenía que adaptarse a medida que cambiaban sus procesos.",
           "constraints": "La herramienta debía adaptarse a procesos reales que evolucionaban con la operación, conservar datos fiables para reporting y resultar práctica para usuarios no técnicos.",
-          "decisions": "Modelar los workflows alrededor de partners y estados operativos, centralizar reporting y tareas frecuentes, e iterar la interfaz junto al uso diario en lugar de sobrediseñar una primera versión cerrada.",
-          "delivered": "Contribución desde la implementación inicial hasta la evolución del producto, incluyendo flujos de afiliados, reporting, soporte a procesos de pago y herramientas internas para operación y crecimiento.",
-          "outcome": "Los equipos dispusieron de un producto único para seguir la actividad de afiliados, consultar reporting y ejecutar tareas operativas frecuentes.",
+          "decisions": "El estado de cada afiliado tenía que servir para dos tareas distintas: consultar qué estaba pasando y saber qué quedaba por hacer. Los informes daban una vista de la actividad, mientras que las pantallas de gestión permitían tramitar las tareas habituales. El uso diario del equipo guio los ajustes de la interfaz.",
+          "delivered": "Participé desde la primera versión. Organicé las funciones en torno a los afiliados y sus estados para que el equipo pudiera consultar informes y dar seguimiento a las tareas de pago. Fuimos ajustando la interfaz a partir de cómo se usaba en el día a día.",
+          "outcome": "El equipo pudo consultar los informes y gestionar sus tareas habituales de afiliación en una sola herramienta.",
           "serviceHref": "/es/services/internal-tools/",
           "serviceLabel": "Ver servicio de herramientas internas"
         }
@@ -455,11 +467,11 @@
         "clientLabel": "Cliente del sector gambling",
         "sector": "Gambling",
         "status": "Proyecto cliente",
-        "link": "",
+        "link": "https://github.com/jomiferse/betx",
         "context": "Encargo para trasladar una operativa del sector gambling a una herramienta backend manejable desde terminal.",
         "timeframe": "2026 – Presente",
-        "summary": "Aplicación backend de terminal con configuración declarativa, persistencia local e integraciones HTTP para gestionar el flujo de apuestas sin una interfaz compleja.",
-        "impact": "Un flujo operativo directo para consultar y actualizar apuestas desde terminal.",
+        "summary": "Aplicación de terminal para registrar y consultar apuestas, cuotas y resultados.",
+        "impact": "Consulta y actualización de apuestas desde la terminal.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/betx.avif",
@@ -483,11 +495,11 @@
           "Separé persistencia SQLite, comandos CLI e integraciones HTTP para que el backend sea más fácil de probar y evolucionar."
         ],
         "caseStudy": {
-          "problem": "El cliente necesitaba registrar apuestas, cuotas, estados y resultados de forma estructurada sin depender de una interfaz web ni de un sistema de almacenamiento complejo.",
+          "problem": "El cliente necesitaba registrar apuestas, cuotas y resultados desde la terminal. La aplicación debía poder ejecutarse en local y consultar servicios externos por HTTP.",
           "constraints": "Uso local, configuración fuera del código, persistencia ligera y separación clara entre terminal, datos e integraciones HTTP.",
-          "decisions": "Usar Picocli para el flujo, YAML para configuración y SQLite para mantener la operación sencilla, con límites explícitos entre adaptadores.",
-          "delivered": "CLI funcional, configuración declarativa, persistencia local, clientes HTTP y pruebas sobre el flujo principal.",
-          "outcome": "El cliente obtuvo una herramienta ligera para operar el flujo principal desde terminal, con datos locales y configuración separada del código.",
+          "decisions": "Cuando alguien actualiza una apuesta, Picocli recibe y valida los argumentos y el caso de uso aplica las reglas antes de guardar el estado. SQLite guarda el registro en un archivo local, de modo que el cliente puede cerrar la aplicación y retomar el trabajo más tarde. Los clientes HTTP se encargan de traducir las peticiones al formato de cada servicio externo y se pueden simular en las pruebas.",
+          "delivered": "Implementé los comandos con Picocli y guardé los datos en SQLite. Separé los comandos, el almacenamiento y los clientes HTTP para poder probar cada parte por separado. Dejé los ajustes de conexión en betx.yml y añadí pruebas para las operaciones principales.",
+          "outcome": "El cliente puede consultar y actualizar las apuestas desde la terminal. Los datos se guardan en el equipo donde se ejecuta la aplicación.",
           "serviceHref": "/es/services/backend-spring-boot/",
           "serviceLabel": "Ver desarrollo backend con Spring Boot"
         }
@@ -500,11 +512,11 @@
         "clientLabel": "Cliente de herramientas profesionales",
         "sector": "Empleo y documentación",
         "status": "Proyecto cliente",
-        "link": "",
+        "link": "https://github.com/jomiferse/cv-studio",
         "context": "Encargo de una herramienta profesional centrada en simplificar la edición y generación de currículums.",
         "timeframe": "12/2025 – Presente",
-        "summary": "Editor de currículums con datos estructurados, validación, plantillas reutilizables, vista previa sincronizada y exportación PDF.",
-        "impact": "Un proceso más sencillo para editar un currículum y obtener un documento consistente.",
+        "summary": "Editor de currículums con plantillas, vista previa en directo y descarga en PDF.",
+        "impact": "Vista previa en directo y exportación a PDF.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/cv-studio.avif",
@@ -531,11 +543,11 @@
           "Combiné acabado de producto con validación tipada y arquitectura de generación documental."
         ],
         "caseStudy": {
-          "problem": "El cliente necesitaba que cualquier usuario pudiera editar la información de su currículum y ver el resultado sin trabajar directamente sobre una plantilla rígida.",
+          "problem": "El usuario tenía que poder completar un formulario, ver cómo quedaba su currículum y descargarlo con el formato de la plantilla elegida.",
           "constraints": "Sincronización entre formulario y vista previa, validación tipada y generación PDF con layout estable.",
-          "decisions": "Separar el modelo de CV, la edición, las plantillas y la exportación para que cada parte pueda evolucionar sin mezclar responsabilidades.",
-          "delivered": "Editor en vivo, preview sincronizada, datos validados, plantillas reutilizables y exportación PDF orientada a ATS.",
-          "outcome": "El cliente recibió un editor claro que mantiene sincronizados los datos, la vista previa y la exportación final del currículum.",
+          "decisions": "El currículum se guarda como datos estructurados en JSON. Al editar una entrada, se actualiza la vista previa con esos datos y la plantilla los vuelve a usar para generar el PDF. La exportación está pensada para A4, con márgenes y tipografía definidos para que el archivo se pueda imprimir y usar en procesos de selección.",
+          "delivered": "Construí el editor con React y validé los datos del formulario con Zod. Separé los datos del CV de las plantillas para reutilizarlos en la vista previa y en el documento final. Usé Puppeteer para generar PDF con un formato estable y pensado para sistemas de selección de personal (ATS).",
+          "outcome": "La vista previa y el PDF se generan a partir de los mismos datos del formulario.",
           "serviceHref": "/es/services/software-a-medida/",
           "serviceLabel": "Ver servicio de software a medida"
         }
@@ -551,8 +563,8 @@
         "link": "",
         "context": "El encargo partía de Attendize, una base open source para ticketing que llevaba tiempo sin mantenimiento y necesitaba volver a ser operable.",
         "timeframe": "Mantenimiento activo",
-        "summary": "Recuperación de una plataforma de ticketing Attendize con Docker, VPS, HTTPS y Stripe, adaptando el registro para gestores de eventos.",
-        "impact": "Más de 10 eventos gestionados, con más de 1.000 asistentes en cada evento.",
+        "summary": "Puesta en marcha y mantenimiento de una plataforma de venta de entradas basada en Attendize.",
+        "impact": "Más de 10 eventos con más de 1.000 asistentes en cada uno.",
         "img": {
           "imgStatic": {
             "src": "/images/projects/get-your-ticket.avif",
@@ -576,13 +588,53 @@
           "Sigo manteniendo la plataforma y resolviendo incidencias conforme se incorporan nuevos eventos."
         ],
         "caseStudy": {
-          "problem": "El cliente necesitaba una plataforma propia de venta de entradas y gestión de eventos, pero la base de Attendize elegida llevaba tiempo sin mantenimiento y estaba demasiado rota para ponerla en producción.",
+          "problem": "GetYourTicket quería vender entradas y gestionar eventos con Attendize. La aplicación llevaba tiempo sin mantenimiento y tenía errores que impedían usarla en producción.",
           "constraints": "Había que recuperar el proyecto existente, conservar su funcionalidad de ticketing y dejar una infraestructura estable para operar eventos y pagos reales.",
-          "decisions": "Reparar y adaptar Attendize en lugar de rehacer todo el producto, contenerizar el despliegue con Docker, configurar la VPS y HTTPS con Certbot, y extender el registro para incorporar gestores de discotecas y eventos.",
-          "delivered": "Código de Attendize reparado, entorno Docker, VPS y certificado configurados, pagos con Stripe, registro de gestores adaptado y mantenimiento técnico continuado.",
-          "outcome": "GetYourTicket continúa en producción y ha gestionado más de 10 eventos, cada uno con más de 1.000 asistentes.",
+          "decisions": "La recuperación incluía el recorrido completo de venta. Primero había que poder dar de alta a quienes gestionaban las salas y los eventos. Después, los asistentes tenían que poder comprar entradas y pagar con Stripe en el sitio desplegado con HTTPS. Mantener la base de Attendize permitió concentrar el trabajo en los errores, el registro y el despliegue de ese recorrido.",
+          "delivered": "Corregí los errores de Attendize y conservé su sistema de venta de entradas. Preparé el despliegue con Docker en una VPS y configuré HTTPS con Certbot. Integré Stripe y adapté el registro para que los gestores de discotecas y eventos pudieran darse de alta. Sigo manteniendo la plataforma y resolviendo incidencias.",
+          "outcome": "La plataforma sigue en producción y ha gestionado más de 10 eventos, cada uno con más de 1.000 asistentes.",
           "serviceHref": "/es/services/mantenimiento-y-soporte-tecnico/",
           "serviceLabel": "Ver mantenimiento y soporte técnico"
+        }
+      },
+      {
+        "title": "Enuncia",
+        "id": "enuncia",
+        "slug": "enuncia",
+        "role": "Desarrollo full stack",
+        "sector": "Educación",
+        "status": "Proyecto personal",
+        "link": "https://github.com/jomiferse/enuncia",
+        "context": "Aplicación en español para practicar lógica proposicional y de predicados.",
+        "timeframe": "2026",
+        "summary": "Una aplicación en español para practicar lógica proposicional y de predicados con pistas, soluciones explicadas y simulacros de examen.",
+        "impact": "Más de 180 ejercicios con corrección y seguimiento del progreso.",
+        "img": {
+          "imgStatic": {
+            "src": "/images/projects/enuncia.avif",
+            "alt": "Enuncia y su símbolo ∴ sobre fondo verde"
+          }
+        },
+        "technologies": [
+          "TypeScript",
+          "React",
+          "Vite",
+          "i18next",
+          "Web Storage API"
+        ],
+        "highlights": [
+          "Corrección específica para cada tipo de ejercicio.",
+          "Simulacros que reutilizan el motor de corrección de la práctica.",
+          "Progreso local con exportación e importación de copias."
+        ],
+        "caseStudy": {
+          "problem": "Al estudiar lógica, una solución escrita permite comprobar el resultado, pero cuesta identificar en qué paso falla el razonamiento. Enuncia reúne ejercicios interactivos para traducir enunciados a fórmulas, completar tablas de verdad y practicar deducción natural y resolución.",
+          "constraints": "El contenido está en español. El progreso y las preferencias se guardan en el navegador.",
+          "delivered": "Implementé un motor de corrección en TypeScript con reglas para cada tipo de ejercicio. Por ejemplo, si dos fórmulas no son equivalentes, el motor puede identificar la fila de la tabla de verdad donde dan valores distintos. Los simulacros usan la misma corrección que la práctica y la aplican al entregar el examen.",
+          "decisions": "Separé el catálogo de ejercicios en JSON, las reglas de lógica y las pantallas de React. Así, añadir otro ejercicio de un tipo existente consiste en incorporar el enunciado y sus datos al catálogo. El historial se guarda en el navegador y se puede exportar e importar desde Mi progreso para cambiar de dispositivo o conservar una copia.",
+          "outcome": "El catálogo supera los 180 ejercicios. Se puede practicar por tema con pistas y soluciones explicadas o hacer un simulacro y revisar la corrección al terminar.",
+          "serviceHref": "/es/services/software-a-medida/",
+          "serviceLabel": "Ver desarrollo de software a medida"
         }
       }
     ]

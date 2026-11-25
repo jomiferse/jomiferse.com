@@ -1,5 +1,6 @@
 import { getCv } from "@cv";
 import { locales, type Locale } from "@/i18n";
+import { getLegacyRedirect } from "@/lib/legacy-redirects";
 
 type ProjectCollections = NonNullable<ReturnType<typeof getCv>["projects"]>;
 type ProjectSource = ProjectCollections["items"][number];
@@ -12,7 +13,9 @@ export type ProjectEntry = ProjectSource & {
 export const getProjectPages = (locale: Locale): ProjectEntry[] => {
 	const projects = getCv(locale).projects;
 
-	return projects?.items ?? [];
+	return (projects?.items ?? []).filter(
+		(project) => !getLegacyRedirect(`/${locale}/projects/${project.slug}/`),
+	);
 };
 
 export const getProject = (locale: Locale, slug: string) =>
