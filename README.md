@@ -107,22 +107,18 @@ hashing the address used by the Durable Object rate limiter.
 
 ### Cloudflare Workers deployment
 
-1. Authenticate with `pnpm exec wrangler login` and deploy to the Worker’s
-   `workers.dev` address with `pnpm run deploy`.
-2. Set `CONTACT_RATE_LIMIT_SECRET` on the Worker using
-   `pnpm exec wrangler secret put CONTACT_RATE_LIMIT_SECRET`. The sender
-   and verified recipient are configured in `wrangler.jsonc`. The site uses its public GA4 measurement ID in production. Set
-   `PUBLIC_GA_MEASUREMENT_ID` in the build environment to override it.
-3. Verify both locales, the previous URLs and a contact submission on
-   `workers.dev` before switching traffic.
-4. In the Cloudflare zone, point `www.jomiferse.com` to the Worker as a
-   Custom Domain. Replace the conflicting Vercel DNS record during the
-   switch. For `jomiferse.com`, use a proxied apex DNS record and a Cloudflare
-   Redirect Rule to `https://www.jomiferse.com` that preserves the path and
-   query string. Leave mail and verification records in place.
-5. Verify HTTPS and the contact form on the public domain before removing the
-   domain from Vercel. Keep the old Vercel deployment available during the
-   switch so you can restore the previous DNS records if needed.
+Cloudflare Workers Builds deploys pushes to `main` using Node 26 and pnpm
+12.23.0. It runs `pnpm run build` followed by `pnpm exec wrangler deploy`.
+For a manual deployment, authenticate with `pnpm exec wrangler login` and
+run `pnpm run deploy`.
+
+Set `CONTACT_RATE_LIMIT_SECRET` as a runtime secret with
+`pnpm exec wrangler secret put CONTACT_RATE_LIMIT_SECRET`. The sender
+and verified recipient are configured in `wrangler.jsonc`.
+Set `PUBLIC_GA_MEASUREMENT_ID` at build time to override the public GA4 ID.
+
+Production uses the Worker's custom domain `www.jomiferse.com`. Cloudflare
+redirects `jomiferse.com` to the canonical host, keeping the path and query string.
 
 ## 📬 Contact
 
