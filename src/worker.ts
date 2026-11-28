@@ -23,6 +23,14 @@ const fetch: typeof handle = async (request, env, context) => {
 	for (const [name, value] of securityHeaders) {
 		headers.set(name, value);
 	}
+	const { pathname } = new URL(request.url);
+	if (
+		pathname.startsWith("/api/") ||
+		/^\/(en|es)\/contact\/?$/.test(pathname)
+	) {
+		headers.set("Cache-Control", "private, no-store");
+	}
+
 	return new Response(response.body, {
 		status: response.status,
 		statusText: response.statusText,
