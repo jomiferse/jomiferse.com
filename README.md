@@ -108,7 +108,9 @@ hashing the address used by the Durable Object rate limiter.
 ### Cloudflare Workers deployment
 
 Cloudflare Workers Builds deploys pushes to `main` using Node 26 and pnpm
-12.23.0. It runs `pnpm run build` followed by `pnpm exec wrangler deploy`.
+12.23.0. It runs `pnpm run build`. Set its deploy command to
+`pnpm exec wrangler deploy && pnpm run indexnow` to notify search engines
+only after a successful production deployment.
 For a manual deployment, authenticate with `pnpm exec wrangler login` and
 run `pnpm run deploy`.
 
@@ -119,6 +121,37 @@ Set `PUBLIC_GA_MEASUREMENT_ID` at build time to override the public GA4 ID.
 
 Production uses the Worker's custom domain `www.jomiferse.com`. Cloudflare
 redirects `jomiferse.com` to the canonical host, keeping the path and query string.
+
+### IndexNow (Bing and participating search engines)
+
+The verification file in `public/` and `scripts/indexnow-key.json` must stay
+in sync. The key is served publicly for domain verification; no Bing account
+or private API credential is required.
+
+`pnpm run deploy` builds, deploys, then submits the live sitemap to IndexNow.
+Cloudflare Workers Builds needs the deploy command shown above configured
+in its dashboard; this repository cannot change that dashboard setting.
+The script verifies the live key before submitting, follows sitemap indexes,
+uses batches of at most 10,000 URLs, and fails visibly on API errors.
+An IndexNow failure happens after deployment and does not roll it back.
+Retry the notification separately rather than deploying again.
+
+```bash
+# Preview the URLs in the production sitemap without submitting
+pnpm run indexnow --dry-run
+
+# Submit the production sitemap (initial discovery or deployment)
+pnpm run indexnow
+
+# Notify specific added, updated, or deleted URLs
+pnpm run indexnow https://www.jomiferse.com/es/ /en/
+```
+
+Manual URL submissions accept only the canonical HTTPS host without query
+strings or fragments. Deleted URLs must be submitted explicitly because
+they no longer appear in the sitemap. HTTP 200 confirms receipt; HTTP 202
+means key validation is pending. Neither guarantees crawling or indexing.
+See the [IndexNow protocol](https://www.indexnow.org/documentation).
 
 ## 📬 Contact
 

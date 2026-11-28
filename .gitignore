@@ -1,7 +1,9 @@
 # build output
 dist/
 docs/
-scripts/
+scripts/*
+!scripts/indexnow.mjs
+!scripts/indexnow-key.json
 .worktrees/
 
 # generated types
