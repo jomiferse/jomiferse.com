@@ -198,14 +198,14 @@ test("returns neutral success without sending when the honeypot is filled", asyn
 	assert.equal(harness.messages.length, 0);
 });
 
-test("returns the same neutral success when the client is rate limited", async () => {
+test("reports a send error when the client is rate limited", async () => {
 	const harness = makeHarness({ limited: true });
 	const response = await harness.handler(requestFor(validForm()));
 
 	assert.equal(response.status, 303);
 	assert.equal(
 		response.headers.get("location"),
-		"/en/contact/?sent=1&service=business-website&scope=project#contact-status-sent",
+		"/en/contact/?error=send&service=business-website&scope=project#contact-status-send",
 	);
 	assert.equal(harness.messages.length, 0);
 });
@@ -319,7 +319,7 @@ test("reserves before transport so concurrent submissions send only once", async
 	await first;
 
 	assert.equal(sendCount, 1);
-	assert.match(second.headers.get("location") ?? "", /sent=1/);
+	assert.match(second.headers.get("location") ?? "", /error=send/);
 });
 
 test("retains a failure cooldown before allowing another provider attempt", async () => {
@@ -360,8 +360,11 @@ test("retains a failure cooldown before allowing another provider attempt", asyn
 	const afterCooldown = await harness.handler(requestFor(validForm()));
 
 	assert.match(first.headers.get("location") ?? "", /error=send/);
-	assert.match(repeated.headers.get("location") ?? "", /sent=1/);
-	assert.match(beforeFailureCooldown.headers.get("location") ?? "", /sent=1/);
+	assert.match(repeated.headers.get("location") ?? "", /error=send/);
+	assert.match(
+		beforeFailureCooldown.headers.get("location") ?? "",
+		/error=send/,
+	);
 	assert.match(afterCooldown.headers.get("location") ?? "", /error=send/);
 	assert.equal(sendCount, 2);
 });

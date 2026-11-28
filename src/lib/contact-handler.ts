@@ -225,7 +225,7 @@ export function createContactHandler(deps: ContactHandlerDependencies) {
 			);
 			const acquiredAt = deps.now();
 			if (!(await deps.rateLimiter.acquire(key, acquiredAt))) {
-				return redirectToContact(parsed.redirect, { sent: "1" });
+				return redirectToContact(parsed.redirect, { error: "send" });
 			}
 			reservation = { key, acquiredAt };
 
