@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import astroConfig from "../astro.config.mjs";
@@ -16,12 +17,13 @@ test("generates canonical directory-style public URLs", () => {
 	assert.equal(astroConfig.trailingSlash, "always");
 });
 
-test("redirects public routes to canonical trailing-slash destinations", () => {
-	for (const [source, destination] of Object.entries(
-		astroConfig.redirects ?? {},
-	)) {
-		const target =
-			typeof destination === "string" ? destination : destination.destination;
+test("redirects public routes to canonical trailing-slash destinations", async () => {
+	const redirects = await readFile(
+		new URL("../public/_redirects", import.meta.url),
+		"utf8",
+	);
+	for (const line of redirects.trim().split("\n")) {
+		const [source, target] = line.trim().split(/\s+/);
 		const pathname = new URL(target, "https://www.jomiferse.com").pathname;
 		assert.ok(
 			pathname === "/" || pathname.endsWith("/"),

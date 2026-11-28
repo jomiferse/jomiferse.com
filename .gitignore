@@ -31,11 +31,10 @@ pnpm-store/
 # eslint
 .eslintcache
 
-# ignore vercel build
-.vercel
-.env*.local
-
-.vercel
+# deployment output and local secrets
+.vercel/
+.wrangler/
+.dev.vars*
 .env*.local
 
 # agent files

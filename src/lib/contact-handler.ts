@@ -9,7 +9,7 @@ export const CONTACT_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1_000;
 export const CONTACT_FAILURE_COOLDOWN_MS = 30 * 1_000;
 
 export interface ContactEnvironment {
-	apiKey: string;
+	rateLimitSecret: string;
 	from: string;
 	to: string;
 }
@@ -24,15 +24,19 @@ const isConfiguredAddress = (value: string) => {
 export function readContactEnvironment(
 	values: Record<string, string | undefined>,
 ): ContactEnvironment | null {
-	const apiKey = values.RESEND_API_KEY?.trim() ?? "";
+	const rateLimitSecret = values.CONTACT_RATE_LIMIT_SECRET?.trim() ?? "";
 	const from = values.CONTACT_FROM?.trim() ?? "";
 	const to = values.CONTACT_TO?.trim() ?? "";
 
-	if (!apiKey || !isConfiguredAddress(from) || !isConfiguredAddress(to)) {
+	if (
+		!rateLimitSecret ||
+		!isConfiguredAddress(from) ||
+		!isConfiguredAddress(to)
+	) {
 		return null;
 	}
 
-	return { apiKey, from, to };
+	return { rateLimitSecret, from, to };
 }
 
 export interface ContactEmailMessage {
@@ -41,31 +45,21 @@ export interface ContactEmailMessage {
 	replyTo: string;
 	subject: string;
 	text: string;
-	idempotencyKey: string;
 }
 
-export type ContactEmailTransportStatus = "sent" | "suppressed" | "failed";
-
-export const mapResendTransportError = (
-	name: string,
-): ContactEmailTransportStatus =>
-	name === "invalid_idempotent_request" ? "suppressed" : "failed";
+export type ContactEmailTransportStatus = "sent" | "failed";
 
 export interface ContactEmailTransport {
-	send(
-		message: ContactEmailMessage,
-		apiKey: string,
-	): Promise<ContactEmailTransportStatus>;
-}
-
-export interface ContactRateLimitIdentity {
-	key: string;
-	idempotencyKey: string;
+	send(message: ContactEmailMessage): Promise<ContactEmailTransportStatus>;
 }
 
 export interface ContactRateLimiter {
-	acquire(key: string, now: number): boolean;
-	recordFailure(key: string, now: number): void;
+	acquire(key: string, now: number): boolean | Promise<boolean>;
+	recordFailure(
+		key: string,
+		now: number,
+		acquiredAt: number,
+	): void | Promise<void>;
 }
 
 export interface ContactHandlerDependencies {
@@ -73,11 +67,7 @@ export interface ContactHandlerDependencies {
 	getEnvironment: () => ContactEnvironment | null;
 	transport: ContactEmailTransport;
 	rateLimiter: ContactRateLimiter;
-	getRateLimitIdentity: (
-		request: Request,
-		secret: string,
-		now: number,
-	) => Promise<ContactRateLimitIdentity>;
+	getRateLimitIdentity: (request: Request, secret: string) => Promise<string>;
 	getSelectionLabels: (input: ContactInput) => {
 		service: string;
 		scope: string;
@@ -99,7 +89,6 @@ export async function sendContactEmail(
 	transport: ContactEmailTransport,
 	environment: ContactEnvironment,
 	options: {
-		idempotencyKey: string;
 		serviceLabel: string;
 		scopeLabel: string;
 	},
@@ -118,17 +107,13 @@ export async function sendContactEmail(
 		messageValue(input.message),
 	].join("\n");
 
-	return transport.send(
-		{
-			from: environment.from,
-			to: environment.to,
-			replyTo: lineValue(input.email),
-			subject: `Website enquiry (${input.locale})`,
-			text,
-			idempotencyKey: options.idempotencyKey,
-		},
-		environment.apiKey,
-	);
+	return transport.send({
+		from: environment.from,
+		to: environment.to,
+		replyTo: lineValue(input.email),
+		subject: `Website enquiry (${input.locale})`,
+		text,
+	});
 }
 
 const redirectToContact = (
@@ -232,43 +217,44 @@ export function createContactHandler(deps: ContactHandlerDependencies) {
 			return redirectToContact(parsed.redirect, { error: "send" });
 		}
 
-		let acquiredKey: string | undefined;
+		let reservation: { key: string; acquiredAt: number } | undefined;
 		try {
-			const now = deps.now();
-			const identity = await deps.getRateLimitIdentity(
+			const key = await deps.getRateLimitIdentity(
 				request,
-				environment.apiKey,
-				now,
+				environment.rateLimitSecret,
 			);
-			if (!deps.rateLimiter.acquire(identity.key, now)) {
+			const acquiredAt = deps.now();
+			if (!(await deps.rateLimiter.acquire(key, acquiredAt))) {
 				return redirectToContact(parsed.redirect, { sent: "1" });
 			}
-			acquiredKey = identity.key;
+			reservation = { key, acquiredAt };
 
 			const labels = deps.getSelectionLabels(parsed.input);
 			const result = await sendContactEmail(
 				parsed.input,
 				deps.transport,
 				environment,
-				{
-					idempotencyKey: identity.idempotencyKey,
-					serviceLabel: labels.service,
-					scopeLabel: labels.scope,
-				},
+				{ serviceLabel: labels.service, scopeLabel: labels.scope },
 			);
-
-			if (result === "failed") {
-				deps.rateLimiter.recordFailure(identity.key, deps.now());
-				return redirectToContact(parsed.redirect, { error: "send" });
+			if (result === "sent") {
+				return redirectToContact(parsed.redirect, { sent: "1" });
 			}
-
-			return redirectToContact(parsed.redirect, { sent: "1" });
 		} catch {
-			if (acquiredKey !== undefined) {
-				deps.rateLimiter.recordFailure(acquiredKey, deps.now());
-			}
-			return redirectToContact(parsed.redirect, { error: "send" });
+			// The form reports the same error for provider and reservation failures.
 		}
+
+		if (reservation) {
+			try {
+				await deps.rateLimiter.recordFailure(
+					reservation.key,
+					deps.now(),
+					reservation.acquiredAt,
+				);
+			} catch {
+				// Keep the original reservation if the cooldown cannot be written.
+			}
+		}
+		return redirectToContact(parsed.redirect, { error: "send" });
 	};
 }
 
@@ -278,10 +264,9 @@ const bytesToHex = (bytes: Uint8Array) =>
 export async function createContactRateLimitIdentity(
 	request: Request,
 	secret: string,
-	now: number,
-): Promise<ContactRateLimitIdentity> {
+): Promise<string> {
 	const forwardedFor = request.headers
-		.get("x-vercel-forwarded-for")
+		.get("cf-connecting-ip")
 		?.split(",", 1)[0]
 		?.trim()
 		.slice(0, 128);
@@ -298,33 +283,5 @@ export async function createContactRateLimitIdentity(
 		key,
 		new TextEncoder().encode(clientAddress),
 	);
-	const digest = bytesToHex(new Uint8Array(signature)).slice(0, 32);
-	const bucket = Math.floor(now / CONTACT_RATE_LIMIT_WINDOW_MS);
-
-	return {
-		key: `contact:${digest}`,
-		idempotencyKey: `contact/${bucket}/${digest}`,
-	};
-}
-
-export class FixedWindowContactRateLimiter implements ContactRateLimiter {
-	private readonly records = new Map<string, number>();
-
-	acquire(key: string, now: number) {
-		if (this.records.size > 1_000) {
-			for (const [recordKey, expiresAt] of this.records) {
-				if (expiresAt <= now) this.records.delete(recordKey);
-			}
-		}
-		const expiresAt = this.records.get(key);
-		if (expiresAt !== undefined && expiresAt > now) {
-			return false;
-		}
-		this.records.set(key, now + CONTACT_RATE_LIMIT_WINDOW_MS);
-		return true;
-	}
-
-	recordFailure(key: string, now: number) {
-		this.records.set(key, now + CONTACT_FAILURE_COOLDOWN_MS);
-	}
+	return bytesToHex(new Uint8Array(signature)).slice(0, 32);
 }

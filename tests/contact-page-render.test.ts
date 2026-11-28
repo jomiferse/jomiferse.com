@@ -1,51 +1,28 @@
 import assert from "node:assert/strict";
-import { realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { test } from "node:test";
-
-import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { getViteConfig } from "astro/config";
-
-const astroRoot = realpathSync("node_modules/astro");
-const viteUrl = pathToFileURL(
-	join(dirname(astroRoot), "vite/dist/node/index.js"),
-);
-const { createServer } = await import(viteUrl.href);
+import { dev } from "astro";
 
 test("renders validated contact selection and status from the request URL", async () => {
-	const getConfig = getViteConfig({
+	const server = await dev({
 		logLevel: "silent",
-		server: { hmr: false, middlewareMode: true },
+		server: { host: "127.0.0.1", port: 0 },
+		vite: { server: { hmr: false } },
 	});
-	const config = await getConfig({
-		command: "serve",
-		mode: "test",
-		isSsrBuild: false,
-		isPreview: false,
-	});
-	config.server = {
-		...config.server,
-		hmr: false,
-		middlewareMode: true,
-		watch: null,
-		ws: false,
-	};
-	const vite = await createServer(config);
 
 	try {
-		const page = await vite.ssrLoadModule("/src/pages/[locale]/contact.astro");
-		const container = await AstroContainer.create();
-		const render = (locale: "en" | "es", url: string) =>
-			container.renderToString(page.default, {
-				request: new Request(url),
-				params: { locale },
-				partial: false,
-			});
+		const render = async (path: string) => {
+			const response = await fetch(
+				`http://127.0.0.1:${server.address.port}${path}`,
+				{
+					redirect: "manual",
+				},
+			);
+			assert.equal(response.status, 200);
+			return response.text();
+		};
 
 		const selectedHtml = await render(
-			"en",
-			"https://www.jomiferse.com/en/contact?error=missing&service=business-website&scope=project",
+			"/en/contact/?error=missing&service=business-website&scope=project",
 		);
 		assert.match(
 			selectedHtml,
@@ -57,6 +34,7 @@ test("renders validated contact selection and status from the request URL", asyn
 		);
 		assert.match(selectedHtml, /data-lead-service="business-website"/);
 		assert.match(selectedHtml, /data-lead-locale="en"/);
+		assert.match(selectedHtml, /action="\/api\/contact\/"/);
 		assert.match(selectedHtml, /data-lead-scope="project"/);
 		assert.match(
 			selectedHtml,
@@ -121,16 +99,12 @@ test("renders validated contact selection and status from the request URL", asyn
 		);
 
 		const invalidHtml = await render(
-			"en",
-			"https://www.jomiferse.com/en/contact?service=unknown-service&scope=project",
+			"/en/contact/?service=unknown-service&scope=project",
 		);
 		assert.match(invalidHtml, /name="service" value data-selected-service/);
 		assert.doesNotMatch(invalidHtml, /value="unknown-service"/);
 
-		const spanishHtml = await render(
-			"es",
-			"https://www.jomiferse.com/es/contact?sent=1",
-		);
+		const spanishHtml = await render("/es/contact/?sent=1");
 		assert.match(
 			spanishHtml,
 			/<title>Contacto para consultoría y desarrollo<\/title>/,
@@ -146,6 +120,6 @@ test("renders validated contact selection and status from the request URL", asyn
 		assert.match(spanishHtml, /data-lead-locale="es"/);
 		assert.match(spanishHtml, /data-lead-scope="unspecified"/);
 	} finally {
-		await vite.close();
+		await server.stop();
 	}
 });

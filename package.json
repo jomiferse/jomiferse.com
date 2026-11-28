@@ -18,19 +18,20 @@
     "lint:fix": "eslint . --cache --cache-location .eslintcache --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "quality": "pnpm run format:check && pnpm run lint && pnpm run test && pnpm run check && pnpm run build && pnpm run test:build"
+    "quality": "pnpm run format:check && pnpm run lint && pnpm run test && pnpm run check && pnpm run build && pnpm run test:build",
+    "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/vercel": "^11.0.22",
     "astro": "^7.4.13",
     "astro-icon": "^1.2.0",
-    "resend": "^6.39.0",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.10",
     "@typescript-eslint/parser": "^8.74.0",
@@ -41,6 +42,6 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vercel": "^66.6.0"
+    "wrangler": "^4.169.0"
   }
 }

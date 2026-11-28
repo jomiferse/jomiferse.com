@@ -2,6 +2,7 @@ allowBuilds:
   esbuild: true
   koffi: true
   sharp: true
+  workerd: true
 overrides:
   "path-to-regexp@6.1.0": 6.3.0
   "path-to-regexp@>=8.0.0 <8.4.0": 8.4.2
@@ -14,7 +15,4 @@ overrides:
 minimumReleaseAgeExclude:
   - "@astrojs/markdown-satteri"
   - astro
-  - "@astrojs/vercel"
   - "@types/node@26.6.10"
-patchedDependencies:
-  "@astrojs/vercel@11.0.22": patches/@astrojs__vercel@11.0.22.patch

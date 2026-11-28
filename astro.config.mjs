@@ -1,13 +1,12 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
-import vercel from "@astrojs/vercel";
+import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 import { unified } from "@astrojs/markdown-remark";
 import sharp from "sharp";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { legacyRedirects } from "./src/lib/legacy-redirects.ts";
 import { getEditorialImageAttributes } from "./src/lib/media-delivery.ts";
 
 const siteUrl = new URL("https://www.jomiferse.com");
@@ -110,12 +109,7 @@ function rehypeEditorialImages() {
 
 export default defineConfig({
 	trailingSlash: "always",
-	redirects: {
-		"/": "/es/",
-		"/es/experience": "/es/about/",
-		"/en/experience": "/en/about/",
-		...legacyRedirects,
-	},
+	redirects: { "/": "/es/" },
 	vite: {
 		plugins: [tailwindcss()],
 	},
@@ -155,7 +149,11 @@ export default defineConfig({
 		inlineStylesheets: "auto",
 	},
 	output: "static",
-	adapter: vercel(),
+	session: false,
+	adapter: cloudflare({
+		imageService: "compile",
+		prerenderEnvironment: "node",
+	}),
 	i18n: {
 		locales: ["es", "en"],
 		defaultLocale: "es",

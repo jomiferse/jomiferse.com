@@ -839,14 +839,9 @@
         "intro": "I use technical providers to host the website, deliver messages and measure consented visits.",
         "items": [
           {
-            "name": "Vercel",
-            "purpose": "Website hosting, delivery and form execution.",
-            "href": "https://vercel.com/legal/privacy-policy"
-          },
-          {
-            "name": "Resend",
-            "purpose": "Email delivery for submitted enquiries.",
-            "href": "https://resend.com/legal/privacy-policy"
+            "name": "Cloudflare",
+            "purpose": "Website hosting, delivery and contact email delivery.",
+            "href": "https://www.cloudflare.com/privacypolicy/"
           },
           {
             "name": "Google Analytics",

@@ -1,5 +1,8 @@
 ---
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "";
+const configuredId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
+const measurementId = /^G-[A-Z0-9]+$/.test(configuredId)
+	? configuredId
+	: "G-V82TF8DLCR";
 ---
 
 <script is:inline define:vars={{ measurementId }}>

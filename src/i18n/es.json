@@ -839,14 +839,9 @@
         "intro": "Uso proveedores técnicos para alojar la web, entregar los mensajes y medir visitas consentidas.",
         "items": [
           {
-            "name": "Vercel",
-            "purpose": "Alojamiento, entrega de la web y ejecución del formulario.",
-            "href": "https://vercel.com/legal/privacy-policy"
-          },
-          {
-            "name": "Resend",
-            "purpose": "Entrega por correo electrónico de las consultas enviadas.",
-            "href": "https://resend.com/legal/privacy-policy"
+            "name": "Cloudflare",
+            "purpose": "Alojamiento, distribución de la web y entrega de mensajes de contacto.",
+            "href": "https://www.cloudflare.com/privacypolicy/"
           },
           {
             "name": "Google Analytics",

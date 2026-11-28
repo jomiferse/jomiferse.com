@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "jomiferse-com",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-11-28",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS",
+		"html_handling": "force-trailing-slash",
+	},
+	"vars": {
+		"CONTACT_FROM": "Jomiferse <contact@forms.jomiferse.com>",
+		"CONTACT_TO": "jomiferse@gmail.com",
+	},
+	"send_email": [
+		{
+			"name": "CONTACT_EMAIL",
+			"destination_address": "jomiferse@gmail.com",
+		},
+	],
+	"durable_objects": {
+		"bindings": [
+			{ "name": "CONTACT_RATE_LIMIT", "class_name": "ContactRateLimit" },
+		],
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactRateLimit"] }],
+	"observability": {
+		"enabled": true,
+	},
+}

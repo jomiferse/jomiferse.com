@@ -2,13 +2,36 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const readOptionalFile = async (path: URL) => {
-	try {
-		return await readFile(path, "utf8");
-	} catch (error) {
-		if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-		throw error;
-	}
+const readDeploymentFile = (name: string) =>
+	readFile(new URL(`../public/${name}`, import.meta.url), "utf8");
+
+const readRedirects = async () =>
+	new Map(
+		(await readDeploymentFile("_redirects"))
+			.trim()
+			.split("\n")
+			.map((line) => {
+				const [source, destination, status] = line.trim().split(/\s+/);
+				return [source, { source, destination, permanent: status === "308" }];
+			}),
+	);
+
+const readHeaders = async (path: string) => {
+	const block = (await readDeploymentFile("_headers"))
+		.trim()
+		.split(/\n\s*\n/)
+		.map((rule) => rule.split("\n"))
+		.find(([pattern]) => pattern === path);
+	assert.ok(block, `missing headers for ${path}`);
+	return new Map(
+		block.slice(1).map((line) => {
+			const separator = line.indexOf(":");
+			return [
+				line.slice(0, separator).trim().toLowerCase(),
+				line.slice(separator + 1).trim(),
+			];
+		}),
+	);
 };
 
 const parseRobotsGroups = (robots: string) =>
@@ -19,38 +42,19 @@ const parseRobotsGroups = (robots: string) =>
 		.filter((lines) => lines.some((line) => line.startsWith("User-agent:")));
 
 test("redirects both global contact aliases before framework routing", async () => {
-	const config = JSON.parse(
-		await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
-	) as {
-		redirects?: Array<{
-			source: string;
-			destination: string;
-			permanent: boolean;
-		}>;
-	};
+	const redirects = await readRedirects();
 
 	for (const source of ["/contact", "/contact/"]) {
-		assert.deepEqual(
-			config.redirects?.find((redirect) => redirect.source === source),
-			{
-				source,
-				destination: "/es/contact/",
-				permanent: true,
-			},
-		);
+		assert.deepEqual(redirects.get(source), {
+			source,
+			destination: "/es/contact/",
+			permanent: true,
+		});
 	}
 });
 
 test("redirects every legacy path variant before trailing-slash normalization", async () => {
-	const config = JSON.parse(
-		await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
-	) as {
-		redirects?: Array<{
-			source: string;
-			destination: string;
-			permanent: boolean;
-		}>;
-	};
+	const redirects = await readRedirects();
 	const expectedRedirects = [
 		["/en/services/business-website", "/en/services/wordpress-web-design/"],
 		["/en/services/custom-web-application", "/en/services/custom-software/"],
@@ -84,7 +88,7 @@ test("redirects every legacy path variant before trailing-slash normalization", 
 	for (const [source, destination] of expectedRedirects) {
 		for (const variant of [source, `${source}/`]) {
 			assert.deepEqual(
-				config.redirects?.find((redirect) => redirect.source === variant),
+				redirects.get(variant),
 				{ source: variant, destination, permanent: true },
 				`${variant} must redirect directly to ${destination}`,
 			);
@@ -109,21 +113,7 @@ test("repeats private route disallows in every named AI crawler group", async ()
 });
 
 test("configures static-site security headers", async () => {
-	const source = await readOptionalFile(
-		new URL("../vercel.json", import.meta.url),
-	);
-	assert.ok(source, "vercel.json must exist");
-	const config = JSON.parse(source) as {
-		headers?: Array<{
-			source: string;
-			headers: Array<{ key: string; value: string }>;
-		}>;
-	};
-	const globalRule = config.headers?.find((rule) => rule.source === "/(.*)");
-	assert.ok(globalRule, "missing global response headers");
-	const headers = new Map(
-		globalRule.headers.map(({ key, value }) => [key.toLowerCase(), value]),
-	);
+	const headers = await readHeaders("/*");
 
 	assert.equal(headers.get("x-content-type-options"), "nosniff");
 	assert.equal(headers.get("x-frame-options"), "DENY");
@@ -153,25 +143,9 @@ test("configures static-site security headers", async () => {
 });
 
 test("caches fingerprinted Astro assets immutably", async () => {
-	const source = await readOptionalFile(
-		new URL("../vercel.json", import.meta.url),
-	);
-	assert.ok(source, "vercel.json must exist");
-	const config = JSON.parse(source) as {
-		headers?: Array<{
-			source: string;
-			headers: Array<{ key: string; value: string }>;
-		}>;
-	};
-	const assetRule = config.headers?.find(
-		(rule) => rule.source === "/_astro/(.*)",
-	);
-	assert.ok(assetRule, "missing Astro asset cache headers");
-	assert.ok(
-		assetRule.headers.some(
-			({ key, value }) =>
-				key.toLowerCase() === "cache-control" &&
-				value === "public, max-age=31536000, immutable",
-		),
+	const headers = await readHeaders("/_astro/*");
+	assert.equal(
+		headers.get("cache-control"),
+		"public, max-age=31536000, immutable",
 	);
 });

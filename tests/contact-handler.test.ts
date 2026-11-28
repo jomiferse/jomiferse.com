@@ -4,10 +4,8 @@ import { test } from "node:test";
 import {
 	CONTACT_FAILURE_COOLDOWN_MS,
 	CONTACT_RATE_LIMIT_WINDOW_MS,
-	FixedWindowContactRateLimiter,
 	createContactHandler,
 	createContactRateLimitIdentity,
-	mapResendTransportError,
 	readContactEnvironment,
 	sendContactEmail,
 	type ContactEmailMessage,
@@ -17,7 +15,7 @@ import {
 import type { ContactInput } from "../src/lib/contact-input.ts";
 
 const environment = {
-	apiKey: "re_test_secret",
+	rateLimitSecret: "test_contact_secret",
 	from: "Website <contact@example.com>",
 	to: "owner@example.com",
 };
@@ -25,7 +23,7 @@ const environment = {
 test("reads all required mail settings or rejects the configuration", () => {
 	assert.deepEqual(
 		readContactEnvironment({
-			RESEND_API_KEY: " re_test_secret ",
+			CONTACT_RATE_LIMIT_SECRET: " test_contact_secret ",
 			CONTACT_FROM: " Website <contact@example.com> ",
 			CONTACT_TO: " owner@example.com ",
 		}),
@@ -33,24 +31,26 @@ test("reads all required mail settings or rejects the configuration", () => {
 	);
 	assert.equal(
 		readContactEnvironment({
-			RESEND_API_KEY: "re_test_secret",
+			CONTACT_RATE_LIMIT_SECRET: "test_contact_secret",
 			CONTACT_FROM: "Website <contact@example.com>",
 		}),
 		null,
 	);
 });
 
-test("suppresses duplicate idempotency conflicts but not concurrent sends", () => {
-	assert.equal(
-		mapResendTransportError("invalid_idempotent_request"),
-		"suppressed",
-	);
-	assert.equal(
-		mapResendTransportError("concurrent_idempotent_requests"),
-		"failed",
-	);
-	assert.equal(mapResendTransportError("rate_limit_exceeded"), "failed");
-});
+class TestRateLimiter implements ContactRateLimiter {
+	private readonly records = new Map<string, number>();
+
+	acquire(key: string, now: number) {
+		if ((this.records.get(key) ?? -Infinity) > now) return false;
+		this.records.set(key, now + CONTACT_RATE_LIMIT_WINDOW_MS);
+		return true;
+	}
+
+	recordFailure(key: string, now: number) {
+		this.records.set(key, now + CONTACT_FAILURE_COOLDOWN_MS);
+	}
+}
 
 const validForm = (overrides: Record<string, string> = {}) => {
 	const form = new FormData();
@@ -80,7 +80,7 @@ const requestFor = (form: FormData, headers?: HeadersInit) =>
 
 const makeHarness = (
 	options: {
-		transportStatus?: "sent" | "suppressed" | "failed";
+		transportStatus?: "sent" | "failed";
 		transport?: ContactEmailTransport;
 		environment?: typeof environment | null;
 		limited?: boolean;
@@ -112,10 +112,7 @@ const makeHarness = (
 				failureCooldowns += 1;
 			},
 		},
-		getRateLimitIdentity: async () => ({
-			key: "hashed-client",
-			idempotencyKey: "contact/123/hashed-client",
-		}),
+		getRateLimitIdentity: async () => "hashed-client",
 		getSelectionLabels: (input) => ({
 			service: input.service === "business-website" ? "Business website" : "-",
 			scope: input.scope === "project" ? "Complete project" : "-",
@@ -147,10 +144,6 @@ test("redirects a valid submission to success and preserves its selection", asyn
 	assert.equal(harness.messages.length, 1);
 	assert.equal(harness.messages[0]?.from, environment.from);
 	assert.equal(harness.messages[0]?.to, environment.to);
-	assert.equal(
-		harness.messages[0]?.idempotencyKey,
-		"contact/123/hashed-client",
-	);
 	assert.equal(harness.rateReservations, 1);
 });
 
@@ -257,7 +250,6 @@ test("normalizes user-controlled email text and keeps the subject fixed", async 
 	};
 
 	const result = await sendContactEmail(input, transport, environment, {
-		idempotencyKey: "contact/123/hash",
 		serviceLabel: "Business website\r\nBcc: target@example.com",
 		scopeLabel: "Complete project",
 	});
@@ -268,74 +260,34 @@ test("normalizes user-controlled email text and keeps the subject fixed", async 
 	assert.match(sentMessage?.text ?? "", /Name: Ada Bcc:/);
 });
 
-test("uses only Vercel's protected forwarding header for rate identity", async () => {
-	const now = Date.UTC(2026, 6, 15, 12, 0, 0);
+test("uses only Cloudflare's client IP header for rate identity", async () => {
 	const requestA = new Request("https://site.test/api/contact", {
 		headers: {
-			"x-vercel-forwarded-for": "203.0.113.10",
+			"cf-connecting-ip": "203.0.113.10",
 			"x-client-ip": "198.51.100.1",
 			"x-forwarded-for": "198.51.100.2",
 		},
 	});
 	const requestB = new Request("https://site.test/api/contact", {
 		headers: {
-			"x-vercel-forwarded-for": "203.0.113.10",
+			"cf-connecting-ip": "203.0.113.10",
 			"x-client-ip": "192.0.2.50",
 			"x-forwarded-for": "192.0.2.51",
 		},
 	});
 	const requestC = new Request("https://site.test/api/contact", {
-		headers: { "x-vercel-forwarded-for": "203.0.113.11" },
+		headers: { "cf-connecting-ip": "203.0.113.11" },
 	});
 
 	const [identityA, identityB, identityC] = await Promise.all([
-		createContactRateLimitIdentity(requestA, environment.apiKey, now),
-		createContactRateLimitIdentity(requestB, environment.apiKey, now),
-		createContactRateLimitIdentity(requestC, environment.apiKey, now),
+		createContactRateLimitIdentity(requestA, environment.rateLimitSecret),
+		createContactRateLimitIdentity(requestB, environment.rateLimitSecret),
+		createContactRateLimitIdentity(requestC, environment.rateLimitSecret),
 	]);
 
 	assert.deepEqual(identityA, identityB);
-	assert.notEqual(identityA.key, identityC.key);
-	assert.doesNotMatch(identityA.key, /203\.0\.113\.10/);
-	assert.equal(
-		identityA.idempotencyKey.split("/")[1],
-		String(Math.floor(now / CONTACT_RATE_LIMIT_WINDOW_MS)),
-	);
-});
-
-test("reserves a hash atomically and shortens failed attempts to a cooldown", () => {
-	const limiter = new FixedWindowContactRateLimiter();
-	const key = "already-hashed-client";
-
-	assert.equal(limiter.acquire(key, 1_000), true);
-	assert.equal(limiter.acquire(key, 1_001), false);
-	limiter.recordFailure(key, 1_001);
-	assert.equal(
-		limiter.acquire(key, 1_001 + CONTACT_FAILURE_COOLDOWN_MS - 1),
-		false,
-	);
-	assert.equal(limiter.acquire(key, 1_001 + CONTACT_FAILURE_COOLDOWN_MS), true);
-	assert.equal(
-		limiter.acquire(
-			key,
-			1_001 + CONTACT_FAILURE_COOLDOWN_MS + CONTACT_RATE_LIMIT_WINDOW_MS - 1,
-		),
-		false,
-	);
-});
-
-test("sweeps expired successful reservations while acquiring new identities", () => {
-	const limiter = new FixedWindowContactRateLimiter();
-	for (let index = 0; index <= 1_000; index += 1) {
-		assert.equal(limiter.acquire(`client-${index}`, 0), true);
-	}
-
-	assert.equal(
-		limiter.acquire("current-client", CONTACT_RATE_LIMIT_WINDOW_MS),
-		true,
-	);
-	const records = Reflect.get(limiter, "records") as Map<string, number>;
-	assert.ok(records.size <= 1_000);
+	assert.notEqual(identityA, identityC);
+	assert.doesNotMatch(identityA, /203\.0\.113\.10/);
 });
 
 test("reserves before transport so concurrent submissions send only once", async () => {
@@ -349,7 +301,7 @@ test("reserves before transport so concurrent submissions send only once", async
 	});
 	let sendCount = 0;
 	const harness = makeHarness({
-		rateLimiter: new FixedWindowContactRateLimiter(),
+		rateLimiter: new TestRateLimiter(),
 		transport: {
 			async send() {
 				sendCount += 1;
@@ -383,7 +335,7 @@ test("retains a failure cooldown before allowing another provider attempt", asyn
 	});
 	const harness = makeHarness({
 		now: () => now,
-		rateLimiter: new FixedWindowContactRateLimiter(),
+		rateLimiter: new TestRateLimiter(),
 		transport: {
 			async send() {
 				sendCount += 1;

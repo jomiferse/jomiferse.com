@@ -26,7 +26,7 @@ test("includes a keyboard and screen-reader hidden honeypot", () => {
 test("offers native service and scope controls when JavaScript is unavailable", () => {
 	assert.match(
 		source,
-		/<form[\s\S]*action="\/api\/contact"[\s\S]*method="post"/,
+		/<form[\s\S]*action="\/api\/contact\/"[\s\S]*method="post"/,
 	);
 	assert.match(source, /<noscript>[\s\S]*name="serviceFallback"/);
 	assert.match(source, /<noscript>[\s\S]*name="scopeFallback"/);

@@ -213,10 +213,7 @@ const parsePage = (
 	const websiteLanguages = Array.isArray(stableWebsite?.inLanguage)
 		? stableWebsite.inLanguage
 		: [];
-	if (
-		!websiteLanguages.includes("es") ||
-		!websiteLanguages.includes("en")
-	) {
+	if (!websiteLanguages.includes("es") || !websiteLanguages.includes("en")) {
 		failures.push(`${label}: stable WebSite must declare both site languages`);
 	}
 
@@ -240,17 +237,23 @@ const parsePage = (
 		failures.push(`${label}: about page must contain one ProfilePage`);
 	}
 	if (!isAboutPage && profilePages.length) {
-		failures.push(`${label}: ProfilePage is only valid on localized about pages`);
+		failures.push(
+			`${label}: ProfilePage is only valid on localized about pages`,
+		);
 	}
 	for (const profilePage of profilePages) {
 		if (profilePage["@id"] !== canonicalPageId) {
-			failures.push(`${label}: ProfilePage @id does not match the canonical URL`);
+			failures.push(
+				`${label}: ProfilePage @id does not match the canonical URL`,
+			);
 		}
 	}
 
 	for (const collectionPage of findSchemas(schemas, "CollectionPage")) {
 		if (collectionPage["@id"] !== canonicalPageId) {
-			failures.push(`${label}: CollectionPage @id does not match the canonical URL`);
+			failures.push(
+				`${label}: CollectionPage @id does not match the canonical URL`,
+			);
 		}
 	}
 	if (/^\/(en|es)\/projects\/$/.test(route)) {
@@ -258,22 +261,24 @@ const parsePage = (
 		const itemLists = findSchemas(schemas, "ItemList");
 		const collectionPage = findSchemas(schemas, "CollectionPage")[0];
 		if (itemLists.length !== 1 || itemLists[0]["@id"] !== itemListId) {
-			failures.push(`${label}: projects archive must contain one canonical ItemList`);
+			failures.push(
+				`${label}: projects archive must contain one canonical ItemList`,
+			);
 		}
 		if (
 			(collectionPage?.mainEntity as Record<string, unknown> | undefined)?.[
 				"@id"
 			] !== itemListId
 		) {
-			failures.push(`${label}: projects CollectionPage must reference its ItemList`);
+			failures.push(
+				`${label}: projects CollectionPage must reference its ItemList`,
+			);
 		}
 	}
 
 	const isBlogArticle =
 		/\/(en|es)\/blog\/.+/.test(route) &&
-		!/\/(en|es)\/blog\/(?:page\/\d+|technical(?:\/page\/\d+)?)\/?$/.test(
-			route,
-		);
+		!/\/(en|es)\/blog\/(?:page\/\d+|technical(?:\/page\/\d+)?)\/?$/.test(route);
 	if (isBlogArticle) {
 		const postings = findSchemas(schemas, "BlogPosting");
 		if (postings.length !== 1) {
@@ -507,7 +512,9 @@ export const auditBuildArtifact = async (
 			"granada-selector",
 		]) {
 			if (page?.html.includes(removedMarker)) {
-				failures.push(`${path}: still renders removed content ${removedMarker}`);
+				failures.push(
+					`${path}: still renders removed content ${removedMarker}`,
+				);
 			}
 		}
 		const pricingOptions = page?.html.match(/data-pricing-option=/g) ?? [];
@@ -688,7 +695,8 @@ export const auditBuildArtifact = async (
 		"/es/desarrollador-freelance-espana/",
 		"/en/freelance-developer-spain/",
 	]) {
-		if (llms.includes(path)) failures.push(`llms.txt contains legacy path ${path}`);
+		if (llms.includes(path))
+			failures.push(`llms.txt contains legacy path ${path}`);
 	}
 	if (!robots.includes("Allow: /") || !robots.includes("sitemap-index.xml")) {
 		failures.push("robots.txt is missing public crawl or sitemap directives");
@@ -707,50 +715,28 @@ export const auditBuildArtifact = async (
 		failures.push("default PNG social image is missing");
 	}
 
-	const vercelConfig = JSON.parse(
-		await readFile(join(root, ".vercel", "output", "config.json"), "utf8"),
-	) as {
-		routes?: Array<{
-			src?: string;
-			status?: number;
-			headers?: { Location?: string };
-		}>;
-	};
-	const redirects = vercelConfig.routes ?? [];
-	if (
-		!redirects.some(
-			(route) =>
-				route.src === "^/$" &&
-				route.status === 301 &&
-				route.headers?.Location === "/es/",
-		)
-	) {
+	const redirects = new Map(
+		(await readFile(join(dist, "_redirects"), "utf8"))
+			.trim()
+			.split("\n")
+			.map((line) => {
+				const [source, destination, status] = line.trim().split(/\s+/);
+				return [source, { destination, status }];
+			}),
+	);
+	const rootRedirect = redirects.get("/");
+	if (rootRedirect?.destination !== "/es/" || rootRedirect.status !== "301") {
 		failures.push("root path is not a permanent redirect to /es/");
 	}
 	for (const [source, destination] of Object.entries(legacyRedirects)) {
 		for (const variant of [source, source.replace(/\/$/, "")]) {
-			let current = variant;
-			for (let hop = 0; hop < 3 && current !== destination; hop += 1) {
-				const route = redirects.find(
-					(candidate) =>
-						candidate.src &&
-						new RegExp(candidate.src).test(current),
-				);
-				if (
-					!route?.src ||
-					![301, 308].includes(route.status ?? 0) ||
-					!route.headers?.Location
-				) {
-					break;
-				}
-				current = current.replace(
-					new RegExp(route.src),
-					route.headers.Location,
-				);
-			}
-			if (current !== destination) {
+			const redirect = redirects.get(variant);
+			if (
+				redirect?.destination !== destination ||
+				!["301", "308"].includes(redirect.status)
+			) {
 				failures.push(
-					`missing permanent alias redirect ${variant} -> ${destination} (resolved to ${current})`,
+					`missing permanent alias redirect ${variant} -> ${destination}`,
 				);
 			}
 		}

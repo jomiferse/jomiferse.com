@@ -1,12 +1,12 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 import { getTranslations } from "@/i18n";
 import {
-	FixedWindowContactRateLimiter,
 	createContactHandler,
 	createContactRateLimitIdentity,
 	readContactEnvironment,
 } from "@/lib/contact-handler";
-import { createResendContactTransport } from "@/lib/resend-contact-transport";
+import { createCloudflareContactTransport } from "@/lib/cloudflare-contact-transport";
 import { getServicePages } from "@/lib/services";
 
 export const prerender = false;
@@ -18,20 +18,22 @@ const allowedServices = new Set([
 		getServicePages(locale).map((service) => service.slug),
 	),
 ]);
-const rateLimiter = new FixedWindowContactRateLimiter();
-
-const transport = createResendContactTransport();
+const reservationFor = (key: string) => env.CONTACT_RATE_LIMIT.getByName(key);
 
 const handler = createContactHandler({
 	allowedServices,
 	getEnvironment: () =>
 		readContactEnvironment({
-			RESEND_API_KEY: import.meta.env.RESEND_API_KEY,
-			CONTACT_FROM: import.meta.env.CONTACT_FROM,
-			CONTACT_TO: import.meta.env.CONTACT_TO,
+			CONTACT_RATE_LIMIT_SECRET: process.env.CONTACT_RATE_LIMIT_SECRET,
+			CONTACT_FROM: process.env.CONTACT_FROM,
+			CONTACT_TO: process.env.CONTACT_TO,
 		}),
-	transport,
-	rateLimiter,
+	transport: createCloudflareContactTransport(env.CONTACT_EMAIL),
+	rateLimiter: {
+		acquire: (key, now) => reservationFor(key).acquire(now),
+		recordFailure: (key, now, acquiredAt) =>
+			reservationFor(key).recordFailure(now, acquiredAt),
+	},
 	getRateLimitIdentity: createContactRateLimitIdentity,
 	getSelectionLabels: (input) => {
 		const copy = getTranslations(input.locale).contactForm;

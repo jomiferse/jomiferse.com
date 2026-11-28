@@ -80,9 +80,6 @@
 Use Node 26 and pnpm 12. The package-manager version is pinned in
 `package.json`.
 
-The Vercel adapter is patched in `patches/` to recognize the Node 26 runtime.
-Remove this patch when the adapter supports Node 26 upstream.
-
 ```bash
 # Install dependencies
 pnpm install
@@ -102,15 +99,30 @@ pnpm run preview
 
 ### Contact email configuration
 
-The contact endpoint requires `RESEND_API_KEY`, `CONTACT_FROM` and `CONTACT_TO`.
-Copy `.env.example` into the environment used locally or on Vercel. The
-`CONTACT_FROM` address must belong to a domain verified in Resend before the
-site is deployed; do not commit the real API key.
+The contact endpoint uses Cloudflare Email Sending. Onboard the sender
+domain and verify the recipient under Email Service. On Workers Free,
+use a verified destination for `CONTACT_TO`. Copy `.env.example` to `.env`
+for local development. Generate a random `CONTACT_RATE_LIMIT_SECRET` for
+hashing the address used by the Durable Object rate limiter.
 
-The endpoint rate-limits a salted hash of Vercel's protected client-address
-header and uses Resend idempotency as a cross-instance backstop. It does not
-store raw IP addresses or contact message content. Resend retains the opaque
-idempotency key for 24 hours.
+### Cloudflare Workers deployment
+
+1. Authenticate with `pnpm exec wrangler login` and deploy to the Worker’s
+   `workers.dev` address with `pnpm run deploy`.
+2. Set `CONTACT_RATE_LIMIT_SECRET` on the Worker using
+   `pnpm exec wrangler secret put CONTACT_RATE_LIMIT_SECRET`. The sender
+   and verified recipient are configured in `wrangler.jsonc`. The site uses its public GA4 measurement ID in production. Set
+   `PUBLIC_GA_MEASUREMENT_ID` in the build environment to override it.
+3. Verify both locales, the previous URLs and a contact submission on
+   `workers.dev` before switching traffic.
+4. In the Cloudflare zone, point `www.jomiferse.com` to the Worker as a
+   Custom Domain. Replace the conflicting Vercel DNS record during the
+   switch. For `jomiferse.com`, use a proxied apex DNS record and a Cloudflare
+   Redirect Rule to `https://www.jomiferse.com` that preserves the path and
+   query string. Leave mail and verification records in place.
+5. Verify HTTPS and the contact form on the public domain before removing the
+   domain from Vercel. Keep the old Vercel deployment available during the
+   switch so you can restore the previous DNS records if needed.
 
 ## 📬 Contact
 
