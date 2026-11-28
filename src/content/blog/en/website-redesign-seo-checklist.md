@@ -122,6 +122,8 @@ Record how measurement behaves under the visitor's consent choices. Missing anal
 
 Agree where test submissions should go and who removes them from operational queues. Testing should establish that the workflow works without confusing colleagues who are handling customer requests.
 
+If the new site runs on WordPress, repeat the submission test after plugin updates. The [WordPress maintenance checklist](/en/blog/wordpress-maintenance-checklist/) shows how to record delivery and rehearse a restore.
+
 ## 7. Launch with acceptance checks and a recovery plan
 
 For a small business, my release checklist would include:

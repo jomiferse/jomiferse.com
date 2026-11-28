@@ -104,6 +104,8 @@ Mide tasa de éxito, latencia de extremo a extremo, antigüedad del trabajo pend
 
 La reconciliación compara fuentes autoritativas y genera excepciones, no sobrescribe a ciegas. Totales diarios por moneda, conteo de transacciones y IDs faltantes permiten detectar pérdidas silenciosas. Es la diferencia entre “el conector está encendido” y “sabemos que el negocio cuadra”.
 
+Si además tienes que cuadrar las ventas de una tienda con lo que puede preparar el almacén, la guía de [integración de WooCommerce con un ERP](/es/blog/integracion-woocommerce-erp/) incluye pruebas de pedidos duplicados, reservas pendientes y devoluciones.
+
 ## Arquitectura mínima que suele funcionar
 
 Para un volumen moderado basta una API que reciba formulario y webhooks, una base de datos para estado e idempotencia y un worker para entregas. Añade una cola gestionada si mejora la durabilidad o absorbe picos; no introduzcas Kafka por reflejo. El artículo sobre [base de datos, RabbitMQ o Kafka](/es/blog/cuando-deberias-usar-kafka-rabbitmq-o-simplemente-una-base-de-datos/) ayuda a elegir.

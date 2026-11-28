@@ -105,6 +105,8 @@ Measure success rate, end-to-end latency, backlog age, retries and discrepancies
 
 Reconciliation compares authoritative sources and raises exceptions; it does not overwrite blindly. Daily totals per currency, transaction counts and missing IDs reveal silent loss. That is the difference between “the connector is on” and “we know the business balances”.
 
+If you also need to match store sales against what the warehouse can fulfil, the [WooCommerce ERP integration guide](/en/blog/woocommerce-erp-integration/) includes tests for duplicate orders, pending reservations and returns.
+
 ## A minimum architecture that works
 
 For moderate volume, an API receiving forms and webhooks, a database for state and idempotency, and a delivery worker are often enough. Add a managed queue if it improves durability or absorbs bursts; do not introduce Kafka by reflex. [Database, RabbitMQ or Kafka](/en/blog/when-should-you-use-kafka-rabbitmq-or-just-a-database/) explains the trade-off.

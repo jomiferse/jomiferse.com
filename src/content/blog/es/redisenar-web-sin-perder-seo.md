@@ -110,6 +110,8 @@ Si existe un CRM, confirma que la solicitud llega con los campos correctos. Una 
 
 Anota también qué ocurre con la medición según las preferencias de consentimiento. Una caída de eventos puede ser un fallo de configuración; no la interpretes automáticamente como una caída de solicitudes reales.
 
+Si la web nueva usa WordPress, convierte el envío en una prueba recurrente tras actualizar plugins. La [checklist de mantenimiento WordPress](/es/blog/checklist-mantenimiento-wordpress/) incluye un ejemplo de cómo registrar la recepción y ensayar una recuperación.
+
 ## 7. Publica con una lista de aceptación y un plan de vuelta
 
 Para una pyme propondría esta lista de salida:
