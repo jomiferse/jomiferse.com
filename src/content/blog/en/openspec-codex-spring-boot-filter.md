@@ -1,5 +1,7 @@
 ---
 title: "OpenSpec and Codex: a Spring Boot filter with tests you can reproduce"
+metaTitle: "OpenSpec and Codex: A Tested Spring Boot Filter"
+metaDescription: "Build a Spring Petclinic specialty filter with OpenSpec. Download the patch and verify pagination, empty results, and the unchanged JSON API."
 description: "A Spring Petclinic lab with OpenSpec requirements, a downloadable patch, and tests for filter persistence, empty results, pagination, and the unchanged JSON endpoint."
 date: "2026-12-09"
 language: "en"
