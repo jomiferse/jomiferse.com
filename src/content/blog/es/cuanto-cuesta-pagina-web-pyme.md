@@ -189,7 +189,7 @@ Sí. Si la oferta es concreta, una landing bien planteada permite validar el men
 
 Conviene distinguir una base técnica correcta de una estrategia SEO continua. Metadatos, estructura, rastreo, rendimiento y sitemap deberían formar parte de una buena entrega. Investigación extensa, contenido recurrente, SEO local y captación de enlaces son trabajos adicionales.
 
-Si tu negocio atiende a clientes en una zona concreta, revisa también cómo se complementan la <a href="https://paginawebenvalencia.es/pagina-web-profesional-para-salir-en-google/">página web profesional</a> y el perfil de empresa en Google: el nombre, los datos de contacto y los servicios deben ser coherentes antes de presupuestar una campaña de posicionamiento.
+Si tu negocio atiende a clientes en una zona concreta, revisa también cómo se complementan la <a href="https://paginawebenvalencia.es/pagina-web-profesional-para-salir-en-google/" rel="noopener">página web profesional</a> y el perfil de empresa en Google: el nombre, los datos de contacto y los servicios deben ser coherentes antes de presupuestar una campaña de posicionamiento.
 
 ### ¿Qué ocurre si ya tengo una web?
 
