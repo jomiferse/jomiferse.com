@@ -189,6 +189,8 @@ Sí. Si la oferta es concreta, una landing bien planteada permite validar el men
 
 Conviene distinguir una base técnica correcta de una estrategia SEO continua. Metadatos, estructura, rastreo, rendimiento y sitemap deberían formar parte de una buena entrega. Investigación extensa, contenido recurrente, SEO local y captación de enlaces son trabajos adicionales.
 
+Si tu negocio atiende a clientes en una zona concreta, revisa también cómo se complementan la [página web profesional](https://paginawebenvalencia.es/pagina-web-profesional-para-salir-en-google/) y el perfil de empresa en Google: el nombre, los datos de contacto y los servicios deben ser coherentes antes de presupuestar una campaña de posicionamiento.
+
 ### ¿Qué ocurre si ya tengo una web?
 
 Primero hay que decidir qué merece conservarse. A veces basta con mejorar estructura y mensajes. Otras veces el sistema actual limita cualquier cambio. La guía sobre [rediseñar una web o hacerla de nuevo](/es/blog/redisenar-web-o-hacerla-de-nuevo/) plantea esa decisión paso a paso.
