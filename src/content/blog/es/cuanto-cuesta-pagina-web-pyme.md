@@ -3,10 +3,10 @@ title: "Cuánto cuesta una página web para una pyme en España"
 metaTitle: "Cuánto cuesta una página web para una pyme"
 description: "Precios orientativos, partidas y ejemplos para calcular cuánto cuesta una página web para una pyme sin pagar por funciones que no necesita."
 date: 2026-08-12
-dateModified: 2026-10-31
+dateModified: 2026-12-22
 language: "es"
 author: "José Miguel Fernández"
-readingTime: "9 min"
+readingTime: "11 min"
 homeFeatured: 1
 translationSlug: "how-much-does-small-business-website-cost"
 commercial:
@@ -76,6 +76,29 @@ El proyecto inicial y el coste anual son cosas distintas. Antes de aceptar una p
 - coste de servicios externos como email, reservas o analítica
 
 Una web barata con cinco licencias anuales que solo controla el proveedor puede salir cara al cambiar de profesional. La entrega debería dejar claro qué posee el negocio y cómo se recuperan los accesos.
+
+## Cómo presupuestar una web con reservas
+
+Una web para reservar citas, mesas o habitaciones puede requerir tres alcances muy distintos. Antes de comparar precios, decide quién confirma la reserva y quién controla la disponibilidad.
+
+| Alcance                                        | Qué se contrata                                                                       | Qué conviene presupuestar por separado                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Solicitud de reserva                           | Formulario o enlace de contacto; el negocio confirma la cita manualmente              | Avisos, gestión de solicitudes y tiempo del equipo                        |
+| Reserva en línea con una herramienta existente | Calendario o motor externo que consulta disponibilidad y confirma la reserva          | Suscripción, comisiones, integración y pruebas de cambios y cancelaciones |
+| Sistema de reservas a medida                   | Disponibilidad propia, reglas de capacidad, confirmaciones, cambios y posibles cobros | Desarrollo, mantenimiento, gestión de pagos e incidencias                 |
+
+La primera opción puede encajar en una landing o web pequeña de los rangos anteriores. Para integrar un motor externo, usa como referencia el rango de web con catálogo, reservas o idiomas, siempre ajustándolo al alcance real. Un sistema propio puede pasar al rango de funcionalidad a medida. No sumes automáticamente varios rangos: pide al profesional que separe lo que ya incluye cada uno.
+
+Por ejemplo, una peluquería ficticia con dos profesionales ya utiliza un calendario de citas. Si ese sistema permite reservar en línea, empezaría con su integración y una página de servicios, no con otro calendario. Pediría comprobar qué ocurre cuando dos clientes intentan reservar el mismo hueco, cuando alguien cancela o cuando el proveedor no responde. Si el negocio exige depósitos, también probaría los pagos fallidos y las devoluciones.
+
+Para comparar dos presupuestos de la misma web, pide estas partidas:
+
+- construcción e integración inicial;
+- licencia de reservas y mantenimiento durante 12 meses;
+- comisiones por reserva o pago, estimadas con tu volumen real;
+- quién administra disponibilidad, cancelaciones y exporta los datos al cambiar de proveedor.
+
+**Coste del primer año = inversión inicial + costes recurrentes de 12 meses + comisiones estimadas.** Compara siempre las cifras con el mismo tratamiento del IVA. Así puedes decidir si pagar una suscripción resulta más razonable que mantener un sistema propio.
 
 ## WordPress, Astro o desarrollo a medida
 

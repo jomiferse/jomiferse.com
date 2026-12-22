@@ -3,10 +3,10 @@ title: "How much does a small-business website cost?"
 metaTitle: "How Much Does a Small-Business Website Cost?"
 description: "Practical price ranges, cost drivers and examples for estimating a small-business website without paying for features you do not need."
 date: 2026-08-12
-dateModified: 2026-10-31
+dateModified: 2026-12-22
 language: "en"
 author: "José Miguel Fernández"
-readingTime: "9 min"
+readingTime: "11 min"
 homeFeatured: 1
 translationSlug: "cuanto-cuesta-pagina-web-pyme"
 commercial:
@@ -76,6 +76,29 @@ The initial project and annual ownership cost are separate. Ask a supplier to id
 - third-party costs for email, booking or analytics
 
 A cheap site with several annual licences controlled by the supplier can become expensive when you move provider. Handover should state what the business owns and how access is recovered.
+
+## How to budget for a website with online booking
+
+A website for booking appointments, tables or rooms can involve three quite different scopes. Before comparing quotes, decide who confirms bookings and who controls availability.
+
+| Scope                                | What you are buying                                                                      | Costs to itemise separately                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Booking enquiry                      | A form or contact link; staff confirm the booking manually                               | Notifications, enquiry handling and staff time                          |
+| Online booking with an existing tool | An external calendar or booking engine that checks availability and confirms the booking | Subscription, fees, integration and tests for changes and cancellations |
+| Custom booking system                | Your own availability, capacity rules, confirmations, changes and optional payments      | Development, maintenance, payment handling and incident resolution      |
+
+The first option may fit a landing page or small-site range above. For an external booking engine, use the catalogue, booking or multilingual range as a starting point, adjusted to the actual scope. A custom system may fall into the custom-functionality range. Do not automatically add the ranges together: ask the supplier to itemise what each quote already includes.
+
+Consider a fictional hair salon with two stylists that already uses an appointment calendar. If the tool supports online booking, I would begin by integrating it and creating a services page, not by building another calendar. I would test what happens when two customers try to book the same slot, when someone cancels and when the provider is unavailable. If the salon takes deposits, I would also test failed payments and refunds.
+
+To compare two quotes for the same website, ask for these costs and responsibilities:
+
+- initial build and integration;
+- booking licence and maintenance for 12 months;
+- per-booking or payment fees, estimated using your actual volume;
+- who manages availability and cancellations, and who exports data if you change providers.
+
+**First-year cost = initial investment + 12 months of running costs + estimated transaction fees.** Compare all figures on the same VAT basis. This helps establish whether a subscription is more reasonable than maintaining a booking system of your own.
 
 ## WordPress, Astro or a custom build
 
