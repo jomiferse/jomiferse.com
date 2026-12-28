@@ -1,5 +1,5 @@
 ---
-title: "Plantilla de parte de trabajo: del presupuesto aceptado a la factura"
+title: "Plantilla de parte de trabajo: del presupuesto a la factura"
 description: "Descarga una plantilla Excel de parte de trabajo y revisión de oficina. Controla horas, materiales, cambios y facturación sin duplicar presupuestos."
 date: 2026-12-28
 author: "José Miguel Fernández"
