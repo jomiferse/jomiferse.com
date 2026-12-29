@@ -2,9 +2,9 @@
 title: "How to hire a freelance developer for a business web project"
 description: "What to prepare, compare and watch for when hiring a freelance web developer for a small business or digital project."
 date: 2026-07-11
-dateModified: 2026-07-12
+dateModified: 2026-12-29
 author: "José Miguel Fernández"
-readingTime: "11 min"
+readingTime: "12 min"
 translationSlug: "contratar-desarrollador-freelance-web"
 commercial:
   role: buyer-led
@@ -63,6 +63,22 @@ A useful first conversation should cover:
 For example, "we need a more modern website" is too broad. "Prospective customers do not understand which service to buy, the current form creates poor-quality enquiries and the team takes two days to respond" gives us something to discuss: structure, content, forms and follow-up. There is something to build and something to measure.
 
 Technology should come after the context is understood. WordPress is a reasonable choice in some cases. A static site is easier to maintain in others. A tool with permissions and internal data may need custom development. Choosing the technology before defining the work often turns a proposal into a component list rather than a plan.
+
+## Where to find a web developer and how to shortlist candidates
+
+Start with referrals from businesses in your industry, searches for local professionals, technical communities or freelance platforms. I would not choose the first person solely because they have many reviews or an attractive portfolio. Instead, shortlist two or three candidates who have worked on a problem similar to yours.
+
+For a service website, open a public portfolio example on your phone and check whether you understand the offer and can easily reach the contact page. For a web application, ask for a demonstration of a workflow similar to the one you need. In either case, ask what the developer actually built, who would work on your project and how you could maintain it afterwards. Private work can be explained without revealing customer data; you do not need access to someone else’s systems.
+
+## A message you can use to request a quote
+
+Send the same context to each candidate. For example, this fictional message from a language school makes proposals easier to compare before committing to a technology:
+
+> Hello, we run a language school and want a website that explains our courses and lets people send enquiries. We already own a domain and can provide copy and photographs. We would like to start with a home page, courses and contact; online bookings and payments can wait. Could you outline the scope you recommend, what you need from us, what your quote includes and how we would verify that the first version works?
+
+If you have a deadline or a maximum budget, mention it. If you have an existing website, include its public URL and explain what is not working. For an internal application, replace the list of pages with the workflow a user should complete from start to finish. Do not share passwords or real customer data to request a quote: use anonymised examples if necessary.
+
+The first reply does not need to resolve everything. Look for each candidate to clarify what they can estimate now, what questions remain and which risks might change the scope. That gives you a consistent basis for comparison.
 
 ## What a first proposal should include
 
