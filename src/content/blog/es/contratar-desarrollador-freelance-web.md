@@ -2,9 +2,9 @@
 title: "Cómo contratar un desarrollador freelance para un proyecto web"
 description: "Qué preparar, qué comparar y qué señales vigilar al contratar un desarrollador web freelance para una pyme o un proyecto digital."
 date: 2026-07-11
-dateModified: 2026-07-12
+dateModified: 2026-12-29
 author: "José Miguel Fernández"
-readingTime: "11 min"
+readingTime: "12 min"
 translationSlug: "hire-freelance-web-developer-business"
 commercial:
   role: buyer-led
@@ -63,6 +63,22 @@ Una primera conversación útil debería incluir:
 Por ejemplo, "necesitamos una web más moderna" es demasiado amplio. "Los potenciales clientes no entienden qué servicio contratar, el formulario actual genera consultas poco cualificadas y el equipo tarda dos días en responder" permite hablar de estructura, contenido, formulario y seguimiento. Ya hay algo que construir y algo que medir.
 
 La tecnología debería aparecer después de entender el contexto. En algunos casos WordPress es una elección razonable. En otros, una web estática es más fácil de mantener. Para una herramienta con permisos y datos internos, el problema puede pedir una aplicación a medida. Elegir el nombre de la tecnología antes de definir el trabajo suele convertir la propuesta en una lista de componentes, no en un plan.
+
+## Dónde encontrar un desarrollador web y cómo hacer una primera criba
+
+Puedes empezar por recomendaciones de negocios de tu sector, búsquedas de profesionales en tu zona, comunidades técnicas o plataformas de freelance. No elegiría al primero por tener muchas reseñas o un portfolio bonito: buscaría dos o tres candidatos con experiencia en un problema parecido al tuyo.
+
+Para una web de servicios, abre en el móvil algún trabajo público del portfolio y comprueba si se entiende la oferta y se llega fácilmente al contacto. Para una aplicación web, pide ver una demostración de un flujo parecido al que necesitas. En ambos casos pregunta qué parte hizo realmente el desarrollador, quién se encargará de tu proyecto y cómo podrás mantenerlo después. Un trabajo privado puede explicarse sin mostrar datos de clientes; no hace falta pedir acceso a sistemas ajenos.
+
+## Un mensaje que puedes enviar para pedir presupuesto
+
+Envía el mismo contexto a los candidatos. Por ejemplo, este mensaje ficticio para una academia de idiomas permite comparar propuestas sin decidir todavía la tecnología:
+
+> Hola, gestionamos una academia y queremos que la web explique los cursos y nos permita recibir solicitudes de información. Ya tenemos dominio y podemos aportar textos y fotografías. Nos interesa empezar con inicio, cursos y contacto; las reservas y los pagos online pueden esperar. ¿Podrías indicarnos qué alcance propones, qué necesitas de nosotros, qué incluye el presupuesto y cómo comprobaríamos que la primera versión funciona?
+
+Si tienes una fecha límite o un presupuesto máximo, indícalos. Si existe una web, añade el enlace público y explica qué está fallando. Para una aplicación interna, sustituye la lista de páginas por el recorrido que debería completar una persona de principio a fin. No compartas contraseñas ni datos reales de clientes para solicitar un presupuesto: usa ejemplos anonimizados si hacen falta.
+
+La respuesta no tiene que cerrar todos los detalles en el primer correo. Lo útil es que cada candidato concrete qué puede valorar ya, qué preguntas quedan abiertas y qué riesgos podrían alterar el alcance. Así puedes aplicar la misma comparación a todos.
 
 ## Qué debería incluir una primera propuesta
 
